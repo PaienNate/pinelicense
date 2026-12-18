@@ -1,0 +1,11 @@
+# Keys & generated licenses
+*.key
+code.txt
+
+# Binaries & build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+/licgen
+/server

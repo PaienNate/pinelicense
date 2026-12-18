@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PineLicense 授权签发台</title>
+<style>
+  /* Element Plus Default Light Theme Tokens */
+  :root {
+    --el-color-primary: #409eff;
+    --el-color-primary-hover: #337ecc;
+    --el-color-primary-light-9: #ecf5ff;
+    --el-color-primary-light-7: #c6e2ff;
+    --el-color-success: #67c23a;
+    --el-color-success-light-9: #f0f9eb;
+    --el-color-success-light-7: #d1edc4;
+    --el-color-warning: #e6a23c;
+    --el-color-warning-light-9: #fdf6ec;
+    --el-color-warning-light-7: #f8e3c5;
+    --el-color-danger: #f56c6c;
+    --el-color-danger-light-9: #fef0f0;
+    --el-color-danger-light-7: #fcd3d3;
+    --el-color-info: #909399;
+    --el-color-info-light-9: #f4f4f5;
+
+    --el-bg-color: #ffffff;
+    --el-bg-color-page: #f5f7fa;
+    --el-fill-color-light: #f5f7fa;
+    --el-fill-color-lighter: #fafafa;
+
+    --el-text-color-primary: #303133;
+    --el-text-color-regular: #606266;
+    --el-text-color-secondary: #909399;
+    --el-text-color-placeholder: #a8abb2;
+
+    --el-border-color: #dcdfe6;
+    --el-border-color-light: #e4e7ed;
+    --el-border-color-lighter: #ebeef5;
+    --el-border-color-hover: #c0c4cc;
+
+    --el-radius: 4px;
+    --el-card-radius: 8px;
+    --el-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    --font-sans: "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--el-bg-color-page);
+    color: var(--el-text-color-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* 顶部导航栏 */
+  .topbar {
+    background: var(--el-bg-color);
+    border-bottom: 1px solid var(--el-border-color-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--el-text-color-primary);
+    white-space: nowrap;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--el-color-primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .nav-tabs {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+    gap: 6px;
+  }
+  .nav-tab {
+    border: none;
+    background: transparent;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab:hover { color: var(--el-color-primary); }
+  .nav-tab.active { color: var(--el-color-primary); font-weight: 600; }
+  .nav-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    height: 2px;
+    background: var(--el-color-primary);
+    border-radius: 2px 2px 0 0;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  /* 主容器 */
+  .main {
+    max-width: 1140px;
+    margin: 20px auto 48px;
+    padding: 0 24px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* 卡片 */
+  .el-card {
+    background: var(--el-bg-color);
+    border: 1px solid var(--el-border-color-light);
+    border-radius: var(--el-card-radius);
+    box-shadow: var(--el-shadow);
+    margin-bottom: 16px;
+  }
+  .el-card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .el-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--el-text-color-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .el-card-body { padding: 20px; }
+
+  /* 提示条 el-alert */
+  .el-alert {
+    padding: 10px 14px;
+    border-radius: var(--el-radius);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .el-alert.info { background: var(--el-color-primary-light-9); color: #337ecc; border: 1px solid var(--el-color-primary-light-7); }
+  .el-alert.success { background: var(--el-color-success-light-9); color: #529b2e; border: 1px solid var(--el-color-success-light-7); }
+  .el-alert.warning { background: var(--el-color-warning-light-9); color: #b88230; border: 1px solid var(--el-color-warning-light-7); }
+  .el-alert.danger { background: var(--el-color-danger-light-9); color: #c45656; border: 1px solid var(--el-color-danger-light-7); }
+
+  /* 标签 el-tag */
+  .el-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    font-size: 12px;
+    border-radius: var(--el-radius);
+    border: 1px solid var(--el-border-color-light);
+    background: var(--el-color-info-light-9);
+    color: var(--el-color-info);
+  }
+  .el-tag.primary { background: var(--el-color-primary-light-9); border-color: var(--el-color-primary-light-7); color: var(--el-color-primary); }
+  .el-tag.success { background: var(--el-color-success-light-9); border-color: var(--el-color-success-light-7); color: var(--el-color-success); }
+  .el-tag.warning { background: var(--el-color-warning-light-9); border-color: var(--el-color-warning-light-7); color: var(--el-color-warning); }
+  .el-tag.danger { background: var(--el-color-danger-light-9); border-color: var(--el-color-danger-light-7); color: var(--el-color-danger); }
+  .el-tag.clickable { cursor: pointer; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  /* 按钮 el-button */
+  .el-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 15px;
+    font-size: 13.5px;
+    font-weight: 500;
+    border-radius: var(--el-radius);
+    border: 1px solid var(--el-border-color);
+    background: var(--el-bg-color);
+    color: var(--el-text-color-regular);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .el-btn:hover {
+    color: var(--el-color-primary);
+    border-color: var(--el-color-primary-light-7);
+    background: var(--el-color-primary-light-9);
+  }
+  .el-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .el-btn-primary {
+    background: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+    color: #fff;
+  }
+  .el-btn-primary:hover {
+    background: var(--el-color-primary-hover);
+    border-color: var(--el-color-primary-hover);
+    color: #fff;
+  }
+  .el-btn-success {
+    background: var(--el-color-success);
+    border-color: var(--el-color-success);
+    color: #fff;
+  }
+  .el-btn-success:hover { background: #529b2e; border-color: #529b2e; color: #fff; }
+  .el-btn-danger-plain {
+    color: var(--el-color-danger);
+    background: var(--el-color-danger-light-9);
+    border-color: var(--el-color-danger-light-7);
+  }
+  .el-btn-danger-plain:hover { background: var(--el-color-danger); border-color: var(--el-color-danger); color: #fff; }
+  .el-btn-text {
+    border-color: transparent;
+    background: transparent;
+    color: var(--el-color-primary);
+    padding: 0 8px;
+  }
+  .el-btn-text:hover { background: var(--el-color-primary-light-9); border-color: transparent; }
+  .el-btn-sm { height: 28px; padding: 0 11px; font-size: 12.5px; }
+  .el-btn-lg { height: 38px; padding: 0 22px; font-size: 14px; }
+
+  /* 分段单选 el-radio-button */
+  .el-segmented {
+    display: inline-flex;
+    background: var(--el-fill-color-light);
+    padding: 3px;
+    border-radius: 6px;
+    border: 1px solid var(--el-border-color-lighter);
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .el-seg-item {
+    border: none;
+    background: transparent;
+    padding: 6px 14px;
+    border-radius: var(--el-radius);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .el-seg-item:hover { color: var(--el-text-color-primary); }
+  .el-seg-item.active {
+    background: var(--el-bg-color);
+    color: var(--el-color-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* 表单控件 */
+  .form-item { margin-bottom: 16px; }
+  .form-item:last-child { margin-bottom: 0; }
+  .form-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .form-hint {
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+    font-weight: 400;
+    margin-top: 4px;
+  }
+  input[type="text"], input[type="password"], input[type="number"], input[type="datetime-local"], textarea {
+    width: 100%;
+    border: 1px solid var(--el-border-color);
+    border-radius: var(--el-radius);
+    background: var(--el-bg-color);
+    color: var(--el-text-color-primary);
+    padding: 0 11px;
+    height: 34px;
+    font-size: 13.5px;
+    font-family: var(--font-sans);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea { height: auto; min-height: 86px; padding: 8px 11px; resize: vertical; word-break: break-all; }
+  input:hover, textarea:hover { border-color: var(--el-border-color-hover); }
+  input:focus, textarea:focus { border-color: var(--el-color-primary); }
+  input[readonly] { background: var(--el-fill-color-lighter); color: var(--el-text-color-regular); }
+  .mono { font-family: var(--font-mono) !important; font-size: 12.5px !important; }
+
+  .input-group { display: flex; gap: 8px; align-items: center; }
+  .input-group > input { flex: 1; min-width: 0; }
+
+  /* 布局网格 */
+  .split-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 880px) {
+    .split-2, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .topbar-inner { padding: 0 14px; }
+    .main { padding: 0 14px; }
+  }
+
+  /* 快捷有效期按钮组 */
+  .radio-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .radio-btn {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    border-radius: var(--el-radius);
+    border: 1px solid var(--el-border-color);
+    background: var(--el-bg-color);
+    color: var(--el-text-color-regular);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .radio-btn:hover { color: var(--el-color-primary); border-color: var(--el-color-primary-light-7); }
+  .radio-btn.active {
+    background: var(--el-color-primary);
+    border-color: var(--el-color-primary);
+    color: #fff;
+  }
+
+  /* 折叠高级配置 */
+  details.advanced-box {
+    border: 1px solid var(--el-border-color-lighter);
+    border-radius: var(--el-radius);
+    background: var(--el-fill-color-lighter);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+  details.advanced-box summary {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--el-text-color-regular);
+    user-select: none;
+  }
+  details.advanced-box[open] summary { margin-bottom: 14px; color: var(--el-color-primary); }
+
+  .kv-list { display: flex; flex-direction: column; gap: 8px; }
+  .kv-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+
+  /* 授权码结果框 */
+  .code-box {
+    background: var(--el-fill-color-light);
+    border: 1px solid var(--el-border-color-light);
+    border-radius: var(--el-radius);
+    padding: 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--el-text-color-primary);
+    word-break: break-all;
+    max-height: 150px;
+    overflow-y: auto;
+  }
+
+  /* Element Plus Descriptions 表格 */
+  .el-desc {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    border: 1px solid var(--el-border-color-lighter);
+  }
+  .el-desc th, .el-desc td {
+    padding: 9px 12px;
+    border: 1px solid var(--el-border-color-lighter);
+    text-align: left;
+    word-break: break-all;
+  }
+  .el-desc th {
+    width: 120px;
+    background: var(--el-fill-color-light);
+    color: var(--el-text-color-regular);
+    font-weight: 500;
+  }
+
+  /* 表格 */
+  .el-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .el-table th, .el-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    text-align: left;
+  }
+  .el-table th {
+    background: var(--el-fill-color-light);
+    color: var(--el-text-color-secondary);
+    font-weight: 500;
+  }
+
+  /* 空状态 */
+  .empty-state {
+    text-align: center;
+    padding: 36px 16px;
+    color: var(--el-text-color-secondary);
+    font-size: 13px;
+  }
+
+  /* 顶部消息提示 ElMessage */
+  .el-message {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translate(-50%, -14px);
+    padding: 10px 18px;
+    border-radius: var(--el-radius);
+    font-size: 13.5px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    z-index: 9999;
+    background: var(--el-color-success-light-9);
+    border: 1px solid var(--el-color-success-light-7);
+    color: #529b2e;
+  }
+  .el-message.warn {
+    background: var(--el-color-warning-light-9);
+    border-color: var(--el-color-warning-light-7);
+    color: #b88230;
+  }
+  .el-message.err {
+    background: var(--el-color-danger-light-9);
+    border-color: var(--el-color-danger-light-7);
+    color: #c45656;
+  }
+  .el-message.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .hidden { display: none !important; }
+  .checkbox-line { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--el-text-color-regular); cursor: pointer; }
+</style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">PN</span>
+        <span>PineLicense 授权签发台</span>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="keys">1. 密钥管理</button>
+        <button class="nav-tab" data-tab="issue">2. 签发授权</button>
+        <button class="nav-tab" data-tab="verify">3. 解析与验签</button>
+      </nav>
+
+      <div class="topbar-right">
+        <span id="navKeyTag" class="el-tag clickable" title="点击前往密钥管理">
+          <span class="dot"></span>
+          <span id="navKeyText">未加载密钥</span>
+        </span>
+        <button class="el-btn el-btn-sm" id="btnSelftest">自检</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== Tab 1: 密钥管理 ==================== -->
+    <section class="tab-panel active" id="panel-keys">
+      <div class="el-card">
+        <div class="el-card-header">
+          <div class="el-card-title">配置发证密钥</div>
+          <div class="el-segmented" id="keyModeSwitch">
+            <button type="button" class="el-seg-item active" data-mode="mnemonic">助记词派生（推荐防丢）</button>
+            <button type="button" class="el-seg-item" data-mode="import">导入私钥 / 文件</button>
+            <button type="button" class="el-seg-item" data-mode="random">随机生成</button>
+          </div>
+        </div>
+        <div class="el-card-body">
+          <!-- 模式 1：助记词派生 -->
+          <div id="keyMode-mnemonic">
+            <div class="form-item">
+              <div class="form-label"><span>助记词</span></div>
+              <div class="input-group">
+                <input type="password" id="passphraseInput" placeholder="请输入助记词（支持中文）" autocomplete="off" />
+                <button type="button" class="el-btn el-btn-sm" id="btnTogglePass">显示</button>
+                <button type="button" class="el-btn el-btn-sm" id="btnCopyPass">复制</button>
+                <button type="button" class="el-btn el-btn-primary" id="btnDerivePassphrase">生成 / 还原公私钥</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 模式 2：导入私钥 / 文件 -->
+          <div id="keyMode-import" class="hidden">
+            <div class="form-item">
+              <div class="form-label"><span>私钥（PNPRV_...）或公钥（PNPUB_...）</span></div>
+              <div class="input-group">
+                <input type="password" id="importKeyInput" class="mono" placeholder="粘贴 PNPRV_... 或 PNPUB_..." autocomplete="off" />
+                <button type="button" class="el-btn el-btn-sm" id="btnToggleImport">显示</button>
+                <button type="button" class="el-btn" id="btnImportFile">选择 .key 文件</button>
+                <button type="button" class="el-btn el-btn-primary" id="btnApplyImport">载入密钥</button>
+                <input type="file" id="fileImportKey" accept=".key,.txt" class="hidden" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 模式 3：随机生成 -->
+          <div id="keyMode-random" class="hidden">
+            <button type="button" class="el-btn el-btn-primary" id="btnGenerateRandom">随机生成 Ed25519 密钥对</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 当前已加载密钥展示卡片 -->
+      <div class="el-card">
+        <div class="el-card-header">
+          <div class="el-card-title">
+            <span>当前生效密钥</span>
+            <span id="vaultBadge" class="el-tag">未加载</span>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="el-btn el-btn-sm" id="btnExportPriv">导出 priv.key</button>
+            <button type="button" class="el-btn el-btn-sm" id="btnExportPub">导出 pub.key</button>
+            <button type="button" class="el-btn el-btn-sm" id="btnCopyGoConst">复制 Go 公钥常量</button>
+            <button type="button" class="el-btn el-btn-danger-plain el-btn-sm" id="btnClearKeys">清空</button>
+          </div>
+        </div>
+        <div class="el-card-body">
+          <div class="grid-2">
+            <div class="form-item">
+              <div class="form-label">
+                <span>私钥（签发端保密保存）</span>
+                <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnTogglePriv">显示/隐藏</button>
+              </div>
+              <div class="input-group">
+                <input type="password" id="privKeyDisplay" class="mono" readonly placeholder="尚未加载私钥" />
+                <button type="button" class="el-btn el-btn-sm" id="btnCopyPriv">复制</button>
+              </div>
+            </div>
+            <div class="form-item">
+              <div class="form-label">
+                <span>对应公钥（嵌入 Go 客户端）</span>
+              </div>
+              <div class="input-group">
+                <input type="text" id="pubKeyDisplay" class="mono" readonly placeholder="尚未加载公钥" />
+                <button type="button" class="el-btn el-btn-sm" id="btnCopyPub">复制</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 14px; text-align: right;">
+            <button type="button" class="el-btn el-btn-primary" id="btnGoToIssue">前往「签发授权」 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 2: 签发授权 ==================== -->
+    <section class="tab-panel" id="panel-issue">
+      <div id="issueNoKeyAlert" class="el-alert warning">
+        <span>当前尚未加载私钥，无法签发授权码。请先前往「密钥管理」通过助记词派生或导入私钥。</span>
+        <button type="button" class="el-btn el-btn-primary el-btn-sm" id="btnJumpKeys">去配置密钥</button>
+      </div>
+
+      <div class="split-2">
+        <!-- 左栏：签发表单 -->
+        <div class="el-card">
+          <div class="el-card-header">
+            <div class="el-card-title">填写授权信息</div>
+            <label class="checkbox-line">
+              <input type="checkbox" id="inOfficial" checked />
+              <span>正式商业版</span>
+            </label>
+          </div>
+          <div class="el-card-body">
+            <div class="form-item">
+              <div class="form-label"><span>绑定设备码 / 自定义 ID（TargetID）</span></div>
+              <input type="text" id="inTargetID" class="mono" placeholder="输入客户机器码或 clusterId（留空表示不绑定机器）" />
+            </div>
+
+            <div class="grid-2">
+              <div class="form-item">
+                <div class="form-label"><span>客户名称（Subject）</span></div>
+                <input type="text" id="inSubject" placeholder="如：XX科技有限公司" />
+              </div>
+              <div class="form-item">
+                <div class="form-label"><span>产品标识（Product）</span></div>
+                <input type="text" id="inProduct" placeholder="选填，如 demo-service" />
+              </div>
+            </div>
+
+            <div class="form-item">
+              <div class="form-label"><span>授权有效期</span></div>
+              <div class="radio-group" id="expirePresets">
+                <button type="button" class="radio-btn" data-mode="days" data-days="7">7 天</button>
+                <button type="button" class="radio-btn" data-mode="days" data-days="30">30 天</button>
+                <button type="button" class="radio-btn" data-mode="days" data-days="90">90 天</button>
+                <button type="button" class="radio-btn active" data-mode="days" data-days="365">1 年</button>
+                <button type="button" class="radio-btn" data-mode="permanent">永久授权</button>
+                <button type="button" class="radio-btn" data-mode="date">指定日期</button>
+              </div>
+              <div id="expireDaysWrap" style="margin-top: 8px;">
+                <input type="number" id="inDays" min="1" value="365" placeholder="有效天数" />
+              </div>
+              <div id="expireDateWrap" class="hidden" style="margin-top: 8px;">
+                <input type="datetime-local" id="inExpireDate" />
+              </div>
+            </div>
+
+            <!-- 高级选项折叠收纳，保持主界面清爽 -->
+            <details class="advanced-box">
+              <summary>高级配置（版本名 / 授权编号 / 功能模块 / 配额 / 元数据）</summary>
+              <div class="grid-2">
+                <div class="form-item">
+                  <div class="form-label"><span>版本名称（Edition）</span></div>
+                  <input type="text" id="inEdition" value="enterprise" placeholder="enterprise / pro / trial" />
+                </div>
+                <div class="form-item">
+                  <div class="form-label"><span>授权编号（LicenseID）</span></div>
+                  <input type="text" id="inLicenseID" class="mono" placeholder="留空自动生成" />
+                </div>
+              </div>
+              <div class="form-item">
+                <div class="form-label"><span>功能模块（Features，逗号分隔，* 表示全功能）</span></div>
+                <input type="text" id="inFeatures" class="mono" value="*" placeholder="如：cluster,export,ai" />
+              </div>
+              <div class="form-item">
+                <div class="form-label">
+                  <span>配额限制（Limits，-1 表示无限制）</span>
+                  <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnAddLimit">+ 添加配额</button>
+                </div>
+                <div class="kv-list" id="limitsList"></div>
+              </div>
+              <div class="form-item">
+                <div class="form-label">
+                  <span>扩展元数据（Metadata）</span>
+                  <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnAddMeta">+ 添加字段</button>
+                </div>
+                <div class="kv-list" id="metaList"></div>
+              </div>
+            </details>
+
+            <button type="button" class="el-btn el-btn-primary el-btn-lg" id="btnIssue" style="width: 100%;">
+              生成离线授权码 (ActiveCode)
+            </button>
+          </div>
+        </div>
+
+        <!-- 右栏：签发结果与记录 -->
+        <div>
+          <div class="el-card">
+            <div class="el-card-header">
+              <div class="el-card-title">
+                <span>签发结果</span>
+                <span id="issueMetaTag" class="el-tag success hidden"></span>
+              </div>
+              <div class="btn-group hidden" id="issueResultActions">
+                <button type="button" class="el-btn el-btn-primary el-btn-sm" id="btnCopyCode">复制授权码</button>
+                <button type="button" class="el-btn el-btn-sm" id="btnDownloadCode">下载 code.txt</button>
+              </div>
+            </div>
+            <div class="el-card-body">
+              <div id="issueEmpty" class="empty-state">
+                在左侧填写信息并点击「生成离线授权码」，结果将显示在这里。
+              </div>
+              <div id="issueResultBody" class="hidden">
+                <div class="code-box" id="issuedCodeBox"></div>
+                <table class="el-desc" style="margin-top: 12px;" id="issuedDescTable"></table>
+                <div class="btn-group" style="margin-top: 12px;">
+                  <button type="button" class="el-btn el-btn-sm" id="btnCopyCurl">复制热激活 curl</button>
+                  <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnSendToVerify">去验签页核验 →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 会话签发记录（精简嵌入右栏底部） -->
+          <div class="el-card">
+            <div class="el-card-header">
+              <div class="el-card-title">本次签发记录（<span id="historyCount">0</span>）</div>
+              <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnClearHistory">清空</button>
+            </div>
+            <div class="el-card-body" style="padding: 12px 16px;">
+              <div id="historyEmpty" class="empty-state" style="padding: 12px 0;">暂无记录</div>
+              <table class="el-table hidden" id="historyTable">
+                <thead>
+                  <tr>
+                    <th>客户 / 编号</th>
+                    <th>到期</th>
+                    <th style="text-align:right;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Tab 3: 解析与验签 ==================== -->
+    <section class="tab-panel" id="panel-verify">
+      <div class="el-card">
+        <div class="el-card-header">
+          <div class="el-card-title">输入待验证的授权码</div>
+          <button type="button" class="el-btn el-btn-sm" id="btnLoadCodeFile">导入 code.txt</button>
+          <input type="file" id="fileImportCode" accept=".txt,.key,.lic" class="hidden" />
+        </div>
+        <div class="el-card-body">
+          <div class="form-item">
+            <textarea id="verCodeInput" class="mono" placeholder="粘贴 Base58 离线授权码，或点击右上角导入 code.txt ..."></textarea>
+          </div>
+          <div class="grid-3">
+            <div class="form-item">
+              <div class="form-label"><span>目标设备码 / ID（若已绑机）</span></div>
+              <input type="text" id="verTargetInput" class="mono" placeholder="填写机器码或 clusterId" />
+            </div>
+            <div class="form-item">
+              <div class="form-label"><span>期望产品标识（选填）</span></div>
+              <input type="text" id="verProductInput" placeholder="留空不校验产品名" />
+            </div>
+            <div class="form-item">
+              <div class="form-label"><span>验签公钥（默认用当前公钥）</span></div>
+              <input type="text" id="verPubInput" class="mono" placeholder="留空自动使用密钥管理中的公钥" />
+            </div>
+          </div>
+          <div class="btn-group" style="margin-top: 12px;">
+            <button type="button" class="el-btn el-btn-primary" id="btnVerify">完整验签（签名 + 绑定 + 有效期）</button>
+            <button type="button" class="el-btn" id="btnParseOnly">仅解析内容（免公钥）</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="el-card hidden" id="verifyResultCard">
+        <div class="el-card-header">
+          <div class="el-card-title">核验结果</div>
+          <span id="verifyReasonTag" class="el-tag"></span>
+        </div>
+        <div class="el-card-body">
+          <div id="verifyAlert" class="el-alert"></div>
+          <table class="el-desc" id="verifyDescTable"></table>
+          <details style="margin-top: 12px;">
+            <summary style="cursor:pointer; font-size:12.5px; color:var(--el-text-color-secondary);">查看原始 JSON</summary>
+            <pre id="verifyJsonPre" class="code-box" style="margin-top: 8px; white-space: pre-wrap;"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="el-message" id="toast"></div>
+
+<script>
+// ============================================================================
+// PineLicense Pure-JS Crypto & Wire Engine (Zero Dependencies, RFC 8032 Ed25519)
+// 100% 字节级兼容 Go pinelicense SDK (codec.go / issuer.go / base58.go / varint.go)
+// ============================================================================
+const PineLicense = (() => {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+
+  const BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const BASE58_MAP = new Int8Array(256).fill(-1);
+  for (let i = 0; i < BASE58_ALPHABET.length; i++) {
+    BASE58_MAP[BASE58_ALPHABET.charCodeAt(i)] = i;
+  }
+
+  function concatBytes(...arrays) {
+    let total = 0;
+    for (const a of arrays) total += a.length;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const a of arrays) {
+      out.set(a, offset);
+      offset += a.length;
+    }
+    return out;
+  }
+
+  function bytesToHex(bytes) {
+    return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function bytesEqual(a, b) {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+    return diff === 0;
+  }
+
+  // -------------------- Base58 --------------------
+  function base58Encode(raw) {
+    if (raw.length === 0) return "";
+    let n = 0n;
+    for (const b of raw) n = (n << 8n) | BigInt(b);
+    const chars = [];
+    while (n > 0n) {
+      chars.push(BASE58_ALPHABET[Number(n % 58n)]);
+      n /= 58n;
+    }
+    for (const b of raw) {
+      if (b !== 0) break;
+      chars.push(BASE58_ALPHABET[0]);
+    }
+    return chars.reverse().join("");
+  }
+
+  function base58Decode(text) {
+    if (!text || text.length === 0) throw new Error("empty base58 input");
+    let n = 0n;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      const val = code < 256 ? BASE58_MAP[code] : -1;
+      if (val < 0) throw new Error("invalid base58 character");
+      n = n * 58n + BigInt(val);
+    }
+    let pad = 0;
+    while (pad < text.length && text[pad] === BASE58_ALPHABET[0]) pad++;
+    const body = [];
+    while (n > 0n) {
+      body.push(Number(n & 0xffn));
+      n >>= 8n;
+    }
+    body.reverse();
+    const out = new Uint8Array(pad + body.length);
+    out.set(body, pad);
+    return out;
+  }
+
+  // -------------------- SHA-256 (FIPS 180-4) --------------------
+  const SHA256_K = new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+
+  function sha256(data) {
+    const bitLen = BigInt(data.length) * 8n;
+    const padLen = ((data.length + 9 + 63) & ~63);
+    const buf = new Uint8Array(padLen);
+    buf.set(data);
+    buf[data.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setBigUint64(padLen - 8, bitLen, false);
+
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+        const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ ((~e) & g);
+        const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    const out = new Uint8Array(32);
+    const ov = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((v, i) => ov.setUint32(i * 4, v, false));
+    return out;
+  }
+
+  // -------------------- PBKDF2-HMAC-SHA256 (RFC 2898，零分配高性能实现) --------------------
+  const KDF_DOMAIN_PREFIX = "pinelicense:v1:pbkdf2-sha256:";
+  const KDF_DEFAULT_ITERATIONS = 100000;
+
+  function sha256CompressBlock(state, block, w) {
+    for (let i = 0; i < 16; i++) {
+      const o = i * 4;
+      w[i] = ((block[o] << 24) | (block[o + 1] << 16) | (block[o + 2] << 8) | block[o + 3]) >>> 0;
+    }
+    for (let i = 16; i < 64; i++) {
+      const x = w[i - 15], y = w[i - 2];
+      const s0 = ((x >>> 7) | (x << 25)) ^ ((x >>> 18) | (x << 14)) ^ (x >>> 3);
+      const s1 = ((y >>> 17) | (y << 15)) ^ ((y >>> 19) | (y << 13)) ^ (y >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = state[0], b = state[1], c = state[2], d = state[3];
+    let e = state[4], f = state[5], g = state[6], h = state[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ ((~e) & g);
+      const t1 = (h + S1 + ch + SHA256_K[i] + w[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0;
+      d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    state[0] = (state[0] + a) >>> 0; state[1] = (state[1] + b) >>> 0;
+    state[2] = (state[2] + c) >>> 0; state[3] = (state[3] + d) >>> 0;
+    state[4] = (state[4] + e) >>> 0; state[5] = (state[5] + f) >>> 0;
+    state[6] = (state[6] + g) >>> 0; state[7] = (state[7] + h) >>> 0;
+  }
+
+  function pbkdf2HmacSha256(passwordBytes, saltBytes, iterations) {
+    const key = passwordBytes.length > 64 ? sha256(passwordBytes) : passwordBytes;
+    const ipad = new Uint8Array(64).fill(0x36);
+    const opad = new Uint8Array(64).fill(0x5c);
+    for (let i = 0; i < key.length; i++) {
+      ipad[i] ^= key[i];
+      opad[i] ^= key[i];
+    }
+
+    const w = new Uint32Array(64);
+    const initH = () => new Uint32Array([
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+      0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+    ]);
+    const iState = initH();
+    const oState = initH();
+    sha256CompressBlock(iState, ipad, w);
+    sha256CompressBlock(oState, opad, w);
+
+    const u1In = new Uint8Array(64 + saltBytes.length + 4);
+    u1In.set(ipad, 0);
+    u1In.set(saltBytes, 64);
+    u1In[64 + saltBytes.length + 3] = 1;
+    const inner1 = sha256(u1In);
+    const o1In = new Uint8Array(96);
+    o1In.set(opad, 0);
+    o1In.set(inner1, 64);
+    const u = sha256(o1In);
+    const dk = new Uint8Array(u);
+
+    const block = new Uint8Array(64);
+    block[32] = 0x80;
+    block[62] = 0x03;
+    block[63] = 0x00;
+    const st = new Uint32Array(8);
+
+    const writeStateToBlock = (s, dst) => {
+      for (let i = 0; i < 8; i++) {
+        const v = s[i];
+        const o = i * 4;
+        dst[o] = (v >>> 24) & 0xff;
+        dst[o + 1] = (v >>> 16) & 0xff;
+        dst[o + 2] = (v >>> 8) & 0xff;
+        dst[o + 3] = v & 0xff;
+      }
+    };
+
+    for (let iter = 1; iter < iterations; iter++) {
+      st.set(iState);
+      block.set(u, 0);
+      sha256CompressBlock(st, block, w);
+      writeStateToBlock(st, block);
+
+      st.set(oState);
+      sha256CompressBlock(st, block, w);
+      writeStateToBlock(st, u);
+
+      for (let j = 0; j < 32; j++) dk[j] ^= u[j];
+    }
+    return dk;
+  }
+
+  // -------------------- SHA-512 (FIPS 180-4, BigInt) --------------------
+  const MASK64 = 0xffffffffffffffffn;
+  const SHA512_K = [
+    0x428a2f98d728ae22n,0x7137449123ef65cdn,0xb5c0fbcfec4d3b2fn,0xe9b5dba58189dbbcn,
+    0x3956c25bf348b538n,0x59f111f1b605d019n,0x923f82a4af194f9bn,0xab1c5ed5da6d8118n,
+    0xd807aa98a3030242n,0x12835b0145706fben,0x243185be4ee4b28cn,0x550c7dc3d5ffb4e2n,
+    0x72be5d74f27b896fn,0x80deb1fe3b1696b1n,0x9bdc06a725c71235n,0xc19bf174cf692694n,
+    0xe49b69c19ef14ad2n,0xefbe4786384f25e3n,0x0fc19dc68b8cd5b5n,0x240ca1cc77ac9c65n,
+    0x2de92c6f592b0275n,0x4a7484aa6ea6e483n,0x5cb0a9dcbd41fbd4n,0x76f988da831153b5n,
+    0x983e5152ee66dfabn,0xa831c66d2db43210n,0xb00327c898fb213fn,0xbf597fc7beef0ee4n,
+    0xc6e00bf33da88fc2n,0xd5a79147930aa725n,0x06ca6351e003826fn,0x142929670a0e6e70n,
+    0x27b70a8546d22ffcn,0x2e1b21385c26c926n,0x4d2c6dfc5ac42aedn,0x53380d139d95b3dfn,
+    0x650a73548baf63den,0x766a0abb3c77b2a8n,0x81c2c92e47edaee6n,0x92722c851482353bn,
+    0xa2bfe8a14cf10364n,0xa81a664bbc423001n,0xc24b8b70d0f89791n,0xc76c51a30654be30n,
+    0xd192e819d6ef5218n,0xd69906245565a910n,0xf40e35855771202an,0x106aa07032bbd1b8n,
+    0x19a4c116b8d2d0c8n,0x1e376c085141ab53n,0x2748774cdf8eeb99n,0x34b0bcb5e19b48a8n,
+    0x391c0cb3c5c95a63n,0x4ed8aa4ae3418acbn,0x5b9cca4f7763e373n,0x682e6ff3d6b2b8a3n,
+    0x748f82ee5defb2fcn,0x78a5636f43172f60n,0x84c87814a1f0ab72n,0x8cc702081a6439ecn,
+    0x90befffa23631e28n,0xa4506cebde82bde9n,0xbef9a3f7b2c67915n,0xc67178f2e372532bn,
+    0xca273eceea26619cn,0xd186b8c721c0c207n,0xeada7dd6cde0eb1en,0xf57d4f7fee6ed178n,
+    0x06f067aa72176fban,0x0a637dc5a2c898a6n,0x113f9804bef90daen,0x1b710b35131c471bn,
+    0x28db77f523047d84n,0x32caab7b40c72493n,0x3c9ebe0a15c9bebcn,0x431d67c49c100d4cn,
+    0x4cc5d4becb3e42b6n,0x597f299cfc657e2an,0x5fcb6fab3ad6faecn,0x6c44198c4a475817n
+  ];
+
+  function sha512(data) {
+    const bitLen = BigInt(data.length) * 8n;
+    const padLen = ((data.length + 17 + 127) & ~127);
+    const buf = new Uint8Array(padLen);
+    buf.set(data);
+    buf[data.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setBigUint64(padLen - 16, bitLen >> 64n, false);
+    view.setBigUint64(padLen - 8, bitLen & MASK64, false);
+
+    let h0 = 0x6a09e667f3bcc908n, h1 = 0xbb67ae8584caa73bn;
+    let h2 = 0x3c6ef372fe94f82bn, h3 = 0xa54ff53a5f1d36f1n;
+    let h4 = 0x510e527fade682d1n, h5 = 0x9b05688c2b3e6c1fn;
+    let h6 = 0x1f83d9abfb41bd6bn, h7 = 0x5be0cd19137e2179n;
+
+    const w = new Array(80);
+    const rotr64 = (x, n) => ((x >> n) | (x << (64n - n))) & MASK64;
+
+    for (let off = 0; off < padLen; off += 128) {
+      for (let i = 0; i < 16; i++) w[i] = view.getBigUint64(off + i * 8, false);
+      for (let i = 16; i < 80; i++) {
+        const s0 = rotr64(w[i - 15], 1n) ^ rotr64(w[i - 15], 8n) ^ (w[i - 15] >> 7n);
+        const s1 = rotr64(w[i - 2], 19n) ^ rotr64(w[i - 2], 61n) ^ (w[i - 2] >> 6n);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) & MASK64;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 80; i++) {
+        const S1 = rotr64(e, 14n) ^ rotr64(e, 18n) ^ rotr64(e, 41n);
+        const ch = (e & f) ^ ((~e & MASK64) & g);
+        const t1 = (h + S1 + ch + SHA512_K[i] + w[i]) & MASK64;
+        const S0 = rotr64(a, 28n) ^ rotr64(a, 34n) ^ rotr64(a, 39n);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) & MASK64;
+        h = g; g = f; f = e; e = (d + t1) & MASK64;
+        d = c; c = b; b = a; a = (t1 + t2) & MASK64;
+      }
+      h0 = (h0 + a) & MASK64; h1 = (h1 + b) & MASK64; h2 = (h2 + c) & MASK64; h3 = (h3 + d) & MASK64;
+      h4 = (h4 + e) & MASK64; h5 = (h5 + f) & MASK64; h6 = (h6 + g) & MASK64; h7 = (h7 + h) & MASK64;
+    }
+    const out = new Uint8Array(64);
+    const ov = new DataView(out.buffer);
+    [h0, h1, h2, h3, h4, h5, h6, h7].forEach((v, i) => ov.setBigUint64(i * 8, v, false));
+    return out;
+  }
+
+  // -------------------- Ed25519 (RFC 8032, BigInt) --------------------
+  const P = (1n << 255n) - 19n;
+  const L = (1n << 252n) + 27742317777372353535851937790883648493n;
+  const D = 37095705934669439343138083508754565189542113879843219016388785533085940283555n;
+  const SQRT_M1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752n;
+  const Bx = 15112221349535400772501151409588531511454012693041857206046113283949847762202n;
+  const By = 46316835694926478169428394003475163141307993866256225615783033603165251855960n;
+  const BASE_POINT = [Bx, By, 1n, (Bx * By) % P];
+  const ZERO_POINT = [0n, 1n, 1n, 0n];
+
+  function modP(a) { const r = a % P; return r >= 0n ? r : r + P; }
+  function modPow(base, exp, mod) {
+    let res = 1n, b = ((base % mod) + mod) % mod, e = exp;
+    while (e > 0n) { if (e & 1n) res = (res * b) % mod; b = (b * b) % mod; e >>= 1n; }
+    return res;
+  }
+  function modInvP(a) { return modPow(a, P - 2n, P); }
+  function pointAdd(p1, p2) {
+    const [X1, Y1, Z1, T1] = p1, [X2, Y2, Z2, T2] = p2;
+    const A = modP((Y1 - X1) * (Y2 - X2)), B = modP((Y1 + X1) * (Y2 + X2));
+    const C = modP(2n * D * T1 * T2), Dm = modP(2n * Z1 * Z2);
+    const E = modP(B - A), F = modP(Dm - C), G = modP(Dm + C), H = modP(B + A);
+    return [modP(E * F), modP(G * H), modP(F * G), modP(E * H)];
+  }
+  function scalarMul(point, scalar) {
+    let Q = ZERO_POINT, N = point, k = scalar;
+    while (k > 0n) { if (k & 1n) Q = pointAdd(Q, N); N = pointAdd(N, N); k >>= 1n; }
+    return Q;
+  }
+  function bytesToBigIntLE(bytes) {
+    let n = 0n;
+    for (let i = bytes.length - 1; i >= 0; i--) n = (n << 8n) | BigInt(bytes[i]);
+    return n;
+  }
+  function bigIntToBytesLE(n, len) {
+    const out = new Uint8Array(len);
+    let v = n;
+    for (let i = 0; i < len; i++) { out[i] = Number(v & 0xffn); v >>= 8n; }
+    return out;
+  }
+  function encodePoint(pt) {
+    const zi = modInvP(pt[2]), x = modP(pt[0] * zi), y = modP(pt[1] * zi);
+    const out = bigIntToBytesLE(y, 32);
+    out[31] |= Number(x & 1n) << 7;
+    return out;
+  }
+  function decodePoint(bytes) {
+    if (bytes.length !== 32) return null;
+    const copy = new Uint8Array(bytes);
+    const x0 = (copy[31] >> 7) & 1;
+    copy[31] &= 0x7f;
+    const y = bytesToBigIntLE(copy);
+    if (y >= P) return null;
+    const y2 = modP(y * y), u = modP(y2 - 1n), v = modP(D * y2 + 1n);
+    const v3 = modP(v * v * v), v7 = modP(v3 * v3 * v);
+    let x = modP(u * v3 * modPow(modP(u * v7), (P - 5n) / 8n, P));
+    const vx2 = modP(v * x * x);
+    if (vx2 !== u) {
+      if (vx2 === modP(-u)) x = modP(x * SQRT_M1);
+      else return null;
+    }
+    if (x === 0n && x0 === 1) return null;
+    if (Number(x & 1n) !== x0) x = modP(P - x);
+    return [x, y, 1n, modP(x * y)];
+  }
+  function ed25519PublicKeyFromSeed(seed) {
+    if (seed.length !== 32) throw new Error("invalid ed25519 seed length");
+    const h = sha512(seed);
+    h[0] &= 248; h[31] &= 127; h[31] |= 64;
+    return encodePoint(scalarMul(BASE_POINT, bytesToBigIntLE(h.subarray(0, 32))));
+  }
+  function ed25519Sign(seed, msg) {
+    if (seed.length !== 32) throw new Error("invalid ed25519 seed length");
+    const h = sha512(seed);
+    const aBytes = h.slice(0, 32);
+    aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
+    const a = bytesToBigIntLE(aBytes), prefix = h.subarray(32, 64);
+    const pub = encodePoint(scalarMul(BASE_POINT, a));
+    const r = bytesToBigIntLE(sha512(concatBytes(prefix, msg))) % L;
+    const R = encodePoint(scalarMul(BASE_POINT, r));
+    const k = bytesToBigIntLE(sha512(concatBytes(R, pub, msg))) % L;
+    const S = (r + k * a) % L;
+    return concatBytes(R, bigIntToBytesLE(S, 32));
+  }
+  function ed25519Verify(pub, msg, sig) {
+    if (pub.length !== 32 || sig.length !== 64) return false;
+    const Rbytes = sig.subarray(0, 32), S = bytesToBigIntLE(sig.subarray(32, 64));
+    if (S >= L) return false;
+    const A = decodePoint(pub), R = decodePoint(Rbytes);
+    if (!A || !R) return false;
+    const k = bytesToBigIntLE(sha512(concatBytes(Rbytes, pub, msg))) % L;
+    return bytesEqual(encodePoint(scalarMul(BASE_POINT, S)), encodePoint(pointAdd(R, scalarMul(A, k))));
+  }
+
+  // -------------------- LEB128 / ZigZag --------------------
+  function pushUvarint(arr, v) {
+    let x = BigInt.asUintN(64, BigInt(v));
+    while (true) {
+      const b = Number(x & 0x7fn);
+      x >>= 7n;
+      if (x !== 0n) arr.push(b | 0x80);
+      else { arr.push(b); break; }
+    }
+  }
+  function pushSvarint(arr, v) {
+    const s = BigInt.asIntN(64, BigInt(v));
+    pushUvarint(arr, BigInt.asUintN(64, (s << 1n) ^ (s >> 63n)));
+  }
+  function pushString(arr, str) {
+    const bytes = encoder.encode(str || "");
+    pushUvarint(arr, bytes.length);
+    for (const b of bytes) arr.push(b);
+  }
+  class PayloadReader {
+    constructor(buf) { this.buf = buf; this.pos = 0; }
+    readUvarint() {
+      let res = 0n, shift = 0n;
+      while (true) {
+        if (this.pos >= this.buf.length) throw new Error("unexpected end of payload");
+        const b = this.buf[this.pos++];
+        if (shift >= 64n || (shift === 63n && b > 1)) throw new Error("varint overflow");
+        res |= BigInt(b & 0x7f) << shift;
+        if ((b & 0x80) === 0) return res;
+        shift += 7n;
+      }
+    }
+    readSvarint() {
+      const u = this.readUvarint();
+      return BigInt.asIntN(64, (u >> 1n) ^ -(u & 1n));
+    }
+    readString() {
+      const n = Number(this.readUvarint());
+      if (n < 0 || this.pos + n > this.buf.length) throw new Error("unexpected EOF reading string");
+      const s = decoder.decode(this.buf.subarray(this.pos, this.pos + n));
+      this.pos += n;
+      return s;
+    }
+  }
+
+  // -------------------- PineLicense Protocol v1 --------------------
+  const SIGN_DOMAIN = "pinelicense:v1:sig:";
+  const BIND_DOMAIN = "pinelicense:v1:bind:";
+  const FLAG_BOUND = 1 << 0, FLAG_OFFICIAL = 1 << 1, FLAG_PERMANENT = 1 << 2;
+  const HEADER_LEN = 10, SIG_LEN = 64, UNLIMITED = -1;
+
+  function cleanCode(code) { return (code || "").replace(/[\s\r\n\t]+/g, ""); }
+  function computeBindingTag(targetID) {
+    if (!targetID) return new Uint8Array(6);
+    return sha256(encoder.encode(BIND_DOMAIN + targetID)).slice(0, 6);
+  }
+  function buildSignMessage(targetID, header, payload) {
+    const domainBytes = encoder.encode(SIGN_DOMAIN);
+    const targetBytes = encoder.encode(targetID || "");
+    const lenBuf = new Uint8Array(4);
+    new DataView(lenBuf.buffer).setUint32(0, targetBytes.length, false);
+    return concatBytes(domainBytes, lenBuf, targetBytes, header, payload);
+  }
+  function encodePublicKey(pubBytes) { return "PNPUB_" + base58Encode(pubBytes); }
+  function encodePrivateKey(seedBytes) { return "PNPRV_" + base58Encode(seedBytes); }
+  function parsePublicKey(str) {
+    const s = (str || "").trim().replace(/^PNPUB_/, "");
+    const raw = base58Decode(s);
+    if (raw.length !== 32) throw new Error("公钥长度无效（须为 32 字节）");
+    return raw;
+  }
+  function parsePrivateKey(str) {
+    const s = (str || "").trim().replace(/^PNPRV_/, "");
+    const raw = base58Decode(s);
+    if (raw.length === 32) return raw;
+    if (raw.length === 64) return raw.slice(0, 32);
+    throw new Error("私钥长度无效（须为 32 字节 seed 或 64 字节完整私钥）");
+  }
+  function generateKeyPair() {
+    const seed = new Uint8Array(32);
+    crypto.getRandomValues(seed);
+    const pub = ed25519PublicKeyFromSeed(seed);
+    return { seed, publicKey: pub, privateKeyB58: encodePrivateKey(seed), publicKeyB58: encodePublicKey(pub) };
+  }
+  function deriveKeyPairFromPassphrase(passphrase) {
+    if (!passphrase) throw new Error("助记词不能为空");
+    const seed = pbkdf2HmacSha256(encoder.encode(passphrase), encoder.encode(KDF_DOMAIN_PREFIX), KDF_DEFAULT_ITERATIONS);
+    const pub = ed25519PublicKeyFromSeed(seed);
+    return { seed, publicKey: pub, privateKeyB58: encodePrivateKey(seed), publicKeyB58: encodePublicKey(pub) };
+  }
+  function derivePublicKey(privKeyStr) {
+    const seed = parsePrivateKey(privKeyStr);
+    const pub = ed25519PublicKeyFromSeed(seed);
+    return { seed, publicKey: pub, publicKeyB58: encodePublicKey(pub) };
+  }
+  function randomLicenseID(date) {
+    const d = date || new Date();
+    const ymd = d.getUTCFullYear().toString()
+      + String(d.getUTCMonth() + 1).padStart(2, "0")
+      + String(d.getUTCDate()).padStart(2, "0");
+    const rnd = new Uint8Array(6);
+    crypto.getRandomValues(rnd);
+    return `LIC-${ymd}-${bytesToHex(rnd).toUpperCase()}`;
+  }
+  function compareUTF8(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function encodePayload(lic) {
+    const arr = [];
+    pushString(arr, lic.license_id);
+    pushString(arr, lic.product);
+    pushString(arr, lic.subject);
+    pushString(arr, lic.edition);
+    pushSvarint(arr, lic.issued_at);
+    pushSvarint(arr, lic.not_before);
+    pushSvarint(arr, lic.expires_at);
+    const feats = lic.features || [];
+    pushUvarint(arr, feats.length);
+    for (const f of feats) pushString(arr, f);
+    const limitKeys = Object.keys(lic.limits || {}).sort(compareUTF8);
+    pushUvarint(arr, limitKeys.length);
+    for (const k of limitKeys) { pushString(arr, k); pushSvarint(arr, lic.limits[k]); }
+    const metaKeys = Object.keys(lic.metadata || {}).sort(compareUTF8);
+    pushUvarint(arr, metaKeys.length);
+    for (const k of metaKeys) { pushString(arr, k); pushString(arr, lic.metadata[k]); }
+    return new Uint8Array(arr);
+  }
+  function decodePayload(version, flags, tag, data) {
+    const r = new PayloadReader(data);
+    const license_id = r.readString(), product = r.readString(), subject = r.readString(), edition = r.readString();
+    const issued_at = Number(r.readSvarint()), not_before = Number(r.readSvarint()), expires_at = Number(r.readSvarint());
+    const featCount = Number(r.readUvarint());
+    if (featCount > 1024) throw new Error("invalid features count");
+    const features = [];
+    for (let i = 0; i < featCount; i++) features.push(r.readString());
+    const limitCount = Number(r.readUvarint());
+    if (limitCount > 1024) throw new Error("invalid limits count");
+    const limits = {};
+    for (let i = 0; i < limitCount; i++) { const k = r.readString(); limits[k] = Number(r.readSvarint()); }
+    const metaCount = Number(r.readUvarint());
+    if (metaCount > 1024) throw new Error("invalid metadata count");
+    const metadata = {};
+    for (let i = 0; i < metaCount; i++) { const k = r.readString(); metadata[k] = r.readString(); }
+    if (r.pos !== data.length) throw new Error("trailing bytes in payload");
+    const permanent = (flags & FLAG_PERMANENT) !== 0;
+    if (permanent && expires_at !== UNLIMITED) throw new Error("inconsistent permanent flag");
+    return {
+      version, license_id, product, subject, edition,
+      official: (flags & FLAG_OFFICIAL) !== 0,
+      bound: (flags & FLAG_BOUND) !== 0,
+      permanent, binding_tag: bytesToHex(tag),
+      issued_at, not_before, expires_at, features, limits, metadata,
+    };
+  }
+  function unpackContainer(code) {
+    const cleaned = cleanCode(code);
+    if (!cleaned) throw new Error("授权码不能为空");
+    if (cleaned.length > 4096) throw new Error("授权码长度超过上限");
+    const raw = base58Decode(cleaned);
+    if (raw.length < HEADER_LEN + 1 + SIG_LEN) throw new Error("容器长度过短");
+    if (raw[0] !== 0x50 || raw[1] !== 0x4e) throw new Error("非法魔数头（非 PN 授权码）");
+    if (raw[2] !== 1) throw new Error("不支持的容器版本: " + raw[2]);
+    const payloadEnd = raw.length - SIG_LEN;
+    return {
+      version: raw[2], flags: raw[3], bindingTag: raw.slice(4, 10),
+      header: raw.slice(0, HEADER_LEN), payload: raw.slice(HEADER_LEN, payloadEnd), signature: raw.slice(payloadEnd),
+    };
+  }
+  function issue(privKeyStr, req) {
+    const seed = parsePrivateKey(privKeyStr);
+    const nowSec = Math.floor((req.issuedAt ? req.issuedAt.getTime() : Date.now()) / 1000);
+    const targetID = (req.targetID || "").trim();
+    const bound = targetID.length > 0, permanent = Boolean(req.permanent), official = req.official !== false;
+    let expiresAt;
+    if (permanent) expiresAt = UNLIMITED;
+    else if (typeof req.expiresAtUnix === "number" && req.expiresAtUnix > 0) expiresAt = Math.floor(req.expiresAtUnix);
+    else if (typeof req.days === "number" && req.days > 0) expiresAt = nowSec + Math.floor(req.days * 86400);
+    else throw new Error("请指定有效的过期时间");
+
+    let flags = 0;
+    if (bound) flags |= FLAG_BOUND;
+    if (official) flags |= FLAG_OFFICIAL;
+    if (permanent) flags |= FLAG_PERMANENT;
+    const tag = computeBindingTag(targetID);
+    const lic = {
+      version: 1,
+      license_id: (req.licenseID || "").trim() || randomLicenseID(new Date(nowSec * 1000)),
+      product: (req.product || "").trim(),
+      subject: (req.subject || "").trim(),
+      edition: (req.edition || "").trim() || (official ? "official" : "trial"),
+      official, bound, permanent, binding_tag: bytesToHex(tag),
+      issued_at: nowSec, not_before: req.notBeforeUnix ? Math.floor(req.notBeforeUnix) : 0, expires_at: expiresAt,
+      features: (req.features || []).filter(Boolean), limits: req.limits || {}, metadata: req.metadata || {},
+    };
+    const header = new Uint8Array(HEADER_LEN);
+    header[0] = 0x50; header[1] = 0x4e; header[2] = 1; header[3] = flags;
+    header.set(tag, 4);
+    const payload = encodePayload(lic);
+    const sig = ed25519Sign(seed, buildSignMessage(targetID, header, payload));
+    const raw = concatBytes(header, payload, sig);
+    return { code: base58Encode(raw), license: lic, rawBytes: raw.length };
+  }
+  function inspectCode(code) {
+    const c = unpackContainer(code);
+    return decodePayload(c.version, c.flags, c.bindingTag, c.payload);
+  }
+  function verifyCode(pubKeyStr, targetID, expectedProduct, code, nowUnix) {
+    const pub = parsePublicKey(pubKeyStr);
+    const c = unpackContainer(code);
+    const bound = (c.flags & FLAG_BOUND) !== 0;
+    const verifyTarget = bound ? (targetID || "").trim() : "";
+    if (bound) {
+      if (!verifyTarget) return { ok: false, reason: "TARGET_REQUIRED", message: "该授权码已绑定设备，请填写目标设备码 / TargetID", license: decodePayload(c.version, c.flags, c.bindingTag, c.payload) };
+      if (!bytesEqual(computeBindingTag(verifyTarget), c.bindingTag)) return { ok: false, reason: "TARGET_MISMATCH", message: "设备码 / TargetID 不匹配（该授权码不属于此设备）", license: decodePayload(c.version, c.flags, c.bindingTag, c.payload) };
+    }
+    if (!ed25519Verify(pub, buildSignMessage(verifyTarget, c.header, c.payload), c.signature)) {
+      return { ok: false, reason: "INVALID_SIGNATURE", message: "Ed25519 签名验证失败（公钥不匹配或授权码被篡改）", license: decodePayload(c.version, c.flags, c.bindingTag, c.payload) };
+    }
+    const lic = decodePayload(c.version, c.flags, c.bindingTag, c.payload);
+    if (expectedProduct && lic.product && lic.product !== expectedProduct.trim()) {
+      return { ok: false, reason: "PRODUCT_MISMATCH", message: `产品不匹配：期望 "${expectedProduct}"，实际 "${lic.product}"`, license: lic };
+    }
+    const now = typeof nowUnix === "number" ? nowUnix : Math.floor(Date.now() / 1000);
+    if (lic.not_before > 0 && now < lic.not_before) return { ok: false, reason: "NOT_YET_VALID", message: "验签通过，但授权尚未到达生效时间", license: lic };
+    if (!lic.permanent && lic.expires_at > 0 && now >= lic.expires_at) return { ok: false, reason: "EXPIRED", message: "验签通过，但该授权码已过期", license: lic };
+    return { ok: true, reason: "VALID", message: "Ed25519 验签通过，设备绑定匹配且在有效期内", license: lic };
+  }
+  function selftest() {
+    const sample = new Uint8Array([0, 0, 1, 2, 254, 255, 66, 153]);
+    if (!bytesEqual(base58Decode(base58Encode(sample)), sample)) throw new Error("Base58 往返失败");
+    const kp = generateKeyPair();
+    const { code, license } = issue(kp.privateKeyB58, {
+      targetID: "TEST-MACHINE-001", product: "selftest-app", subject: "Selftest Org",
+      edition: "enterprise", official: true, permanent: true, features: ["*"], limits: { nodes: -1, users: 100 },
+    });
+    const okRes = verifyCode(kp.publicKeyB58, "TEST-MACHINE-001", "selftest-app", code);
+    if (!okRes.ok || okRes.license.license_id !== license.license_id) throw new Error("正常验签失败");
+    const misRes = verifyCode(kp.publicKeyB58, "WRONG-MACHINE", "selftest-app", code);
+    if (misRes.ok || misRes.reason !== "TARGET_MISMATCH") throw new Error("设备不匹配拦截失败");
+    const tampered = code.slice(0, -2) + (code.endsWith("11") ? "22" : "11");
+    if (verifyCode(kp.publicKeyB58, "TEST-MACHINE-001", "selftest-app", tampered).ok) throw new Error("篡改检测失败");
+    return { licenseId: license.license_id, codeLen: code.length };
+  }
+
+  return {
+    UNLIMITED, KDF_DEFAULT_ITERATIONS,
+    base58Encode, base58Decode, sha256, sha512, pbkdf2HmacSha256,
+    generateKeyPair, deriveKeyPairFromPassphrase, derivePublicKey,
+    parsePublicKey, parsePrivateKey, issue, inspectCode, verifyCode, selftest,
+  };
+})();
+
+// ============================================================================
+// UI 交互控制
+// ============================================================================
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let currentPriv = "";
+  let currentPub = "";
+  let expireMode = "days";
+  let lastIssuedCode = "";
+  const historyList = [];
+
+  function notify(msg, type = "ok") {
+    const el = $("toast");
+    el.textContent = msg;
+    el.className = "el-message" + (type === "warn" ? " warn" : type === "err" ? " err" : "") + " show";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  async function copyText(text, label) {
+    if (!text) return notify("没有可复制的内容", "warn");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    notify((label || "内容") + "已复制");
+  }
+
+  function downloadText(filename, content) {
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  }
+
+  function formatUnix(sec) {
+    if (sec === -1) return "永久有效 (Unlimited)";
+    if (!sec) return "-";
+    return new Date(sec * 1000).toLocaleString("zh-CN", { hour12: false });
+  }
+
+  function switchTab(name) {
+    document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + name));
+  }
+
+  function syncKeyUI() {
+    $("privKeyDisplay").value = currentPriv;
+    $("pubKeyDisplay").value = currentPub;
+
+    const navTag = $("navKeyTag");
+    const navText = $("navKeyText");
+    const vaultBadge = $("vaultBadge");
+    const issueAlert = $("issueNoKeyAlert");
+
+    if (currentPriv) {
+      navTag.className = "el-tag success clickable";
+      navText.textContent = "密钥已就绪";
+      vaultBadge.className = "el-tag success";
+      vaultBadge.textContent = "可签发 & 验签";
+      issueAlert.classList.add("hidden");
+    } else if (currentPub) {
+      navTag.className = "el-tag warning clickable";
+      navText.textContent = "仅公钥（可验签）";
+      vaultBadge.className = "el-tag warning";
+      vaultBadge.textContent = "仅公钥模式";
+      issueAlert.classList.remove("hidden");
+    } else {
+      navTag.className = "el-tag clickable";
+      navText.textContent = "未加载密钥";
+      vaultBadge.className = "el-tag";
+      vaultBadge.textContent = "未加载";
+      issueAlert.classList.remove("hidden");
+    }
+  }
+
+  // 顶部导航切换
+  document.querySelectorAll(".nav-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  $("navKeyTag").addEventListener("click", () => switchTab("keys"));
+  $("btnJumpKeys").addEventListener("click", () => switchTab("keys"));
+  $("btnGoToIssue").addEventListener("click", () => switchTab("issue"));
+
+  // 密钥配置模式切换
+  $("keyModeSwitch").addEventListener("click", (e) => {
+    const btn = e.target.closest(".el-seg-item");
+    if (!btn) return;
+    $("keyModeSwitch").querySelectorAll(".el-seg-item").forEach((x) => x.classList.remove("active"));
+    btn.classList.add("active");
+    ["mnemonic", "import", "random"].forEach((m) => {
+      $("keyMode-" + m).classList.toggle("hidden", m !== btn.dataset.mode);
+    });
+  });
+
+  // 助记词派生
+  $("btnTogglePass").addEventListener("click", () => {
+    const inp = $("passphraseInput");
+    inp.type = inp.type === "password" ? "text" : "password";
+    $("btnTogglePass").textContent = inp.type === "password" ? "显示" : "隐藏";
+  });
+  $("btnCopyPass").addEventListener("click", () => copyText($("passphraseInput").value, "助记词"));
+  $("btnDerivePassphrase").addEventListener("click", () => {
+    const pass = $("passphraseInput").value;
+    if (!pass) return notify("请先输入助记词", "warn");
+    const btn = $("btnDerivePassphrase");
+    btn.disabled = true;
+    btn.textContent = "派生计算中...";
+    setTimeout(() => {
+      try {
+        const kp = PineLicense.deriveKeyPairFromPassphrase(pass);
+        currentPriv = kp.privateKeyB58;
+        currentPub = kp.publicKeyB58;
+        syncKeyUI();
+        notify("已还原公私钥");
+      } catch (e) {
+        notify("派生失败：" + e.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "生成 / 还原公私钥";
+      }
+    }, 20);
+  });
+
+  // 导入私钥 / 公钥
+  function loadImportedText(raw) {
+    const text = (raw || "").trim();
+    if (!text) return notify("请输入或选择密钥内容", "warn");
+    try {
+      if (text.startsWith("PNPUB_")) {
+        PineLicense.parsePublicKey(text);
+        currentPriv = "";
+        currentPub = text;
+        syncKeyUI();
+        notify("已载入公钥（仅验签模式）");
+      } else {
+        const derived = PineLicense.derivePublicKey(text);
+        currentPriv = text;
+        currentPub = derived.publicKeyB58;
+        syncKeyUI();
+        notify("已载入私钥并自动推导对应公钥");
+      }
+    } catch (e) {
+      notify("密钥格式无效：" + e.message, "err");
+    }
+  }
+  $("btnToggleImport").addEventListener("click", () => {
+    const inp = $("importKeyInput");
+    inp.type = inp.type === "password" ? "text" : "password";
+    $("btnToggleImport").textContent = inp.type === "password" ? "显示" : "隐藏";
+  });
+  $("btnApplyImport").addEventListener("click", () => loadImportedText($("importKeyInput").value));
+  $("btnImportFile").addEventListener("click", () => $("fileImportKey").click());
+  $("fileImportKey").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const text = (await file.text()).trim();
+    $("importKeyInput").value = text;
+    loadImportedText(text);
+    e.target.value = "";
+  });
+
+  // 随机生成
+  $("btnGenerateRandom").addEventListener("click", () => {
+    const kp = PineLicense.generateKeyPair();
+    currentPriv = kp.privateKeyB58;
+    currentPub = kp.publicKeyB58;
+    syncKeyUI();
+    notify("已随机生成 Ed25519 密钥对，请记得导出 priv.key 备份");
+  });
+
+  // 当前密钥操作
+  $("btnTogglePriv").addEventListener("click", () => {
+    const inp = $("privKeyDisplay");
+    inp.type = inp.type === "password" ? "text" : "password";
+  });
+  $("btnCopyPriv").addEventListener("click", () => copyText(currentPriv, "私钥"));
+  $("btnCopyPub").addEventListener("click", () => copyText(currentPub, "公钥"));
+  $("btnExportPriv").addEventListener("click", () => {
+    if (!currentPriv) return notify("当前没有私钥可导出", "warn");
+    downloadText("priv.key", currentPriv + "\n");
+    notify("已导出 priv.key");
+  });
+  $("btnExportPub").addEventListener("click", () => {
+    if (!currentPub) return notify("当前没有公钥可导出", "warn");
+    downloadText("pub.key", currentPub + "\n");
+    notify("已导出 pub.key");
+  });
+  $("btnCopyGoConst").addEventListener("click", () => {
+    if (!currentPub) return notify("请先加载密钥", "warn");
+    copyText(`const embeddedPublicKey = "${currentPub}"`, "Go 公钥常量");
+  });
+  $("btnClearKeys").addEventListener("click", () => {
+    currentPriv = ""; currentPub = "";
+    $("passphraseInput").value = "";
+    $("importKeyInput").value = "";
+    syncKeyUI();
+    notify("已清空内存中的密钥");
+  });
+
+  // 有效期选择
+  $("expirePresets").addEventListener("click", (e) => {
+    const btn = e.target.closest(".radio-btn");
+    if (!btn) return;
+    $("expirePresets").querySelectorAll(".radio-btn").forEach((x) => x.classList.remove("active"));
+    btn.classList.add("active");
+    expireMode = btn.dataset.mode;
+    $("expireDaysWrap").classList.toggle("hidden", expireMode !== "days");
+    $("expireDateWrap").classList.toggle("hidden", expireMode !== "date");
+    if (expireMode === "days" && btn.dataset.days) $("inDays").value = btn.dataset.days;
+    if (expireMode === "date" && !$("inExpireDate").value) {
+      const d = new Date(Date.now() + 365 * 86400 * 1000);
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      $("inExpireDate").value = d.toISOString().slice(0, 16);
+    }
+  });
+
+  // 高级 KV 行
+  function addKVRow(containerId, kPh, vPh, defK = "", defV = "", isNum = false) {
+    const row = document.createElement("div");
+    row.className = "kv-row";
+    row.innerHTML = `
+      <input type="text" class="mono kv-k" placeholder="${kPh}" value="${defK}" />
+      <input type="${isNum ? "number" : "text"}" class="mono kv-v" placeholder="${vPh}" value="${defV}" />
+      <button type="button" class="el-btn el-btn-danger-plain el-btn-sm">删除</button>
+    `;
+    row.querySelector("button").addEventListener("click", () => row.remove());
+    $(containerId).appendChild(row);
+  }
+  $("btnAddLimit").addEventListener("click", () => addKVRow("limitsList", "如 nodes", "-1 为无限", "", "", true));
+  $("btnAddMeta").addEventListener("click", () => addKVRow("metaList", "键", "值", "", "", false));
+  addKVRow("limitsList", "如 nodes", "-1 为无限", "nodes", "-1", true);
+
+  function renderDescTable(tableId, lic) {
+    const rows = [
+      ["授权编号", lic.license_id],
+      ["客户 / 产品", `${lic.subject || "-"} / ${lic.product || "不限"}`],
+      ["版本类型", `${lic.edition}（${lic.official ? "正式版" : "试用版"}）`],
+      ["设备绑定", lic.bound ? `已绑定 (tag: ${lic.binding_tag})` : "通用不绑机"],
+      ["签发时间", formatUnix(lic.issued_at)],
+      ["到期时间", formatUnix(lic.expires_at)],
+      ["功能模块", (lic.features && lic.features.length) ? lic.features.join(", ") : "-"],
+    ];
+    if (Object.keys(lic.limits || {}).length) rows.push(["配额限制", JSON.stringify(lic.limits)]);
+    if (Object.keys(lic.metadata || {}).length) rows.push(["扩展字段", JSON.stringify(lic.metadata)]);
+    $(tableId).innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td class="mono">${escapeHtml(v)}</td></tr>`).join("");
+  }
+
+  // 签发授权
+  $("btnIssue").addEventListener("click", () => {
+    if (!currentPriv) {
+      notify("请先前往「密钥管理」配置私钥", "warn");
+      return;
+    }
+    const limits = {};
+    $("limitsList").querySelectorAll(".kv-row").forEach((r) => {
+      const k = r.querySelector(".kv-k").value.trim(), v = r.querySelector(".kv-v").value.trim();
+      if (k && v !== "") limits[k] = Number(v);
+    });
+    const metadata = {};
+    $("metaList").querySelectorAll(".kv-row").forEach((r) => {
+      const k = r.querySelector(".kv-k").value.trim(), v = r.querySelector(".kv-v").value.trim();
+      if (k) metadata[k] = v;
+    });
+    const req = {
+      targetID: $("inTargetID").value.trim(),
+      product: $("inProduct").value.trim(),
+      subject: $("inSubject").value.trim(),
+      edition: $("inEdition").value.trim(),
+      licenseID: $("inLicenseID").value.trim(),
+      official: $("inOfficial").checked,
+      permanent: expireMode === "permanent",
+      features: $("inFeatures").value.split(",").map((s) => s.trim()).filter(Boolean),
+      limits, metadata,
+    };
+    if (expireMode === "days") req.days = Number($("inDays").value);
+    else if (expireMode === "date") {
+      if (!$("inExpireDate").value) return notify("请选择到期日期", "warn");
+      req.expiresAtUnix = Math.floor(new Date($("inExpireDate").value).getTime() / 1000);
+    }
+
+    try {
+      const { code, license, rawBytes } = PineLicense.issue(currentPriv, req);
+      lastIssuedCode = code;
+      $("issuedCodeBox").textContent = code;
+      $("issueMetaTag").textContent = `${code.length} 字符 / ${rawBytes} B`;
+      $("issueMetaTag").classList.remove("hidden");
+      $("issueResultActions").classList.remove("hidden");
+      $("issueEmpty").classList.add("hidden");
+      $("issueResultBody").classList.remove("hidden");
+      renderDescTable("issuedDescTable", license);
+
+      historyList.unshift({ code, license });
+      renderHistory();
+      notify("授权码签发成功");
+    } catch (e) {
+      notify("签发失败：" + e.message, "err");
+    }
+  });
+
+  $("btnCopyCode").addEventListener("click", () => copyText(lastIssuedCode, "授权码"));
+  $("btnDownloadCode").addEventListener("click", () => {
+    if (!lastIssuedCode) return;
+    downloadText("code.txt", lastIssuedCode + "\n");
+    notify("已下载 code.txt");
+  });
+  $("btnCopyCurl").addEventListener("click", () => {
+    if (!lastIssuedCode) return;
+    copyText(`curl -X POST http://127.0.0.1:8088/api/license/activate -H "Content-Type: application/json" -d '{"active_code":"${lastIssuedCode}"}'`, "curl 命令");
+  });
+  $("btnSendToVerify").addEventListener("click", () => {
+    $("verCodeInput").value = lastIssuedCode;
+    $("verTargetInput").value = $("inTargetID").value.trim();
+    $("verProductInput").value = $("inProduct").value.trim();
+    switchTab("verify");
+    $("btnVerify").click();
+  });
+
+  function renderHistory() {
+    $("historyCount").textContent = String(historyList.length);
+    $("historyEmpty").classList.toggle("hidden", historyList.length > 0);
+    $("historyTable").classList.toggle("hidden", historyList.length === 0);
+    $("historyTbody").innerHTML = historyList.map((it, i) => `
+      <tr>
+        <td>
+          <div style="font-weight:500;">${escapeHtml(it.license.subject || "未命名客户")}</div>
+          <div class="mono" style="color:var(--el-text-color-secondary); font-size:11.5px;">${escapeHtml(it.license.license_id)}</div>
+        </td>
+        <td class="mono">${it.license.permanent ? "永久" : new Date(it.license.expires_at * 1000).toLocaleDateString("zh-CN")}</td>
+        <td style="text-align:right;">
+          <button class="el-btn el-btn-text el-btn-sm" data-hc="${i}">复制</button>
+          <button class="el-btn el-btn-text el-btn-sm" data-hd="${i}">下载</button>
+        </td>
+      </tr>
+    `).join("");
+    $("historyTbody").querySelectorAll("[data-hc]").forEach((b) => b.addEventListener("click", () => copyText(historyList[Number(b.dataset.hc)].code, "授权码")));
+    $("historyTbody").querySelectorAll("[data-hd]").forEach((b) => b.addEventListener("click", () => {
+      const it = historyList[Number(b.dataset.hd)];
+      downloadText(`${it.license.license_id}.txt`, it.code + "\n");
+    }));
+  }
+  $("btnClearHistory").addEventListener("click", () => { historyList.length = 0; renderHistory(); });
+
+  // 解析与验签
+  $("btnLoadCodeFile").addEventListener("click", () => $("fileImportCode").click());
+  $("fileImportCode").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    $("verCodeInput").value = (await file.text()).trim();
+    notify("已载入授权码文件");
+    e.target.value = "";
+  });
+
+  $("btnParseOnly").addEventListener("click", () => {
+    try {
+      const lic = PineLicense.inspectCode($("verCodeInput").value);
+      $("verifyReasonTag").className = "el-tag warning";
+      $("verifyReasonTag").textContent = "未验签";
+      $("verifyAlert").className = "el-alert warning";
+      $("verifyAlert").textContent = "仅载荷解析完成（未校验 Ed25519 签名，仅供查看字段内容）。";
+      renderDescTable("verifyDescTable", lic);
+      $("verifyJsonPre").textContent = JSON.stringify(lic, null, 2);
+      $("verifyResultCard").classList.remove("hidden");
+    } catch (e) {
+      notify("解析失败：" + e.message, "err");
+    }
+  });
+
+  $("btnVerify").addEventListener("click", () => {
+    const code = $("verCodeInput").value.trim();
+    const pub = $("verPubInput").value.trim() || currentPub;
+    if (!code) return notify("请输入待验签的授权码", "warn");
+    if (!pub) return notify("请先在「密钥管理」加载密钥或在下方填写公钥", "warn");
+    try {
+      const res = PineLicense.verifyCode(pub, $("verTargetInput").value, $("verProductInput").value, code);
+      $("verifyReasonTag").className = "el-tag " + (res.ok ? "success" : "danger");
+      $("verifyReasonTag").textContent = res.reason;
+      $("verifyAlert").className = "el-alert " + (res.ok ? "success" : "danger");
+      $("verifyAlert").textContent = res.message;
+      renderDescTable("verifyDescTable", res.license);
+      $("verifyJsonPre").textContent = JSON.stringify(res.license, null, 2);
+      $("verifyResultCard").classList.remove("hidden");
+    } catch (e) {
+      $("verifyReasonTag").className = "el-tag danger";
+      $("verifyReasonTag").textContent = "ERROR";
+      $("verifyAlert").className = "el-alert danger";
+      $("verifyAlert").textContent = "验签异常：" + e.message;
+      $("verifyDescTable").innerHTML = "";
+      $("verifyJsonPre").textContent = "";
+      $("verifyResultCard").classList.remove("hidden");
+    }
+  });
+
+  $("btnSelftest").addEventListener("click", () => {
+    try {
+      const r = PineLicense.selftest();
+      notify(`自检通过：${r.licenseId} (${r.codeLen} 字符)`);
+    } catch (e) {
+      notify("自检失败：" + e.message, "err");
+    }
+  });
+
+  syncKeyUI();
+})();
+</script>
+</body>
+</html>
