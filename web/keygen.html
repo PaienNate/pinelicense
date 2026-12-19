@@ -602,10 +602,6 @@
         <div class="el-card">
           <div class="el-card-header">
             <div class="el-card-title">填写授权信息</div>
-            <label class="checkbox-line">
-              <input type="checkbox" id="inOfficial" checked />
-              <span>正式商业版</span>
-            </label>
           </div>
           <div class="el-card-body">
             <div class="form-item">
@@ -647,7 +643,13 @@
               <summary>高级配置（版本名 / 授权编号 / 功能模块 / 配额 / 元数据）</summary>
               <div class="grid-2">
                 <div class="form-item">
-                  <div class="form-label"><span>版本名称（Edition）</span></div>
+                  <div class="form-label">
+                    <span>版本名称（Edition）</span>
+                    <label class="checkbox-line">
+                      <input type="checkbox" id="inOfficial" checked />
+                      <span>正式商业版</span>
+                    </label>
+                  </div>
                   <input type="text" id="inEdition" value="enterprise" placeholder="enterprise / pro / trial" />
                 </div>
                 <div class="form-item">
@@ -1440,7 +1442,7 @@ const PineLicense = (() => {
     const kp = generateKeyPair();
     const { code, license } = issue(kp.privateKeyB58, {
       targetID: "TEST-MACHINE-001", product: "selftest-app", subject: "Selftest Org",
-      edition: "enterprise", official: true, permanent: true, features: ["*"], limits: { nodes: -1, users: 100 },
+      edition: "enterprise", official: true, permanent: true, features: ["*"], limits: { users: -1, ips: 100 },
     });
     const okRes = verifyCode(kp.publicKeyB58, "TEST-MACHINE-001", "selftest-app", code);
     if (!okRes.ok || okRes.license.license_id !== license.license_id) throw new Error("正常验签失败");
@@ -1700,9 +1702,9 @@ const PineLicense = (() => {
     row.querySelector("button").addEventListener("click", () => row.remove());
     $(containerId).appendChild(row);
   }
-  $("btnAddLimit").addEventListener("click", () => addKVRow("limitsList", "如 nodes", "-1 为无限", "", "", true));
+  $("btnAddLimit").addEventListener("click", () => addKVRow("limitsList", "如 users / ips", "-1 为无限", "", "", true));
   $("btnAddMeta").addEventListener("click", () => addKVRow("metaList", "键", "值", "", "", false));
-  addKVRow("limitsList", "如 nodes", "-1 为无限", "nodes", "-1", true);
+  addKVRow("limitsList", "如 users / ips", "-1 为无限", "users", "-1", true);
 
   function renderDescTable(tableId, lic) {
     const rows = [

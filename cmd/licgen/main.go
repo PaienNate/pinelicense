@@ -68,7 +68,7 @@ func printUsage() {
   licgen gen        --priv <私钥或文件> [--target <机器码|自定义ID|auto>]
                     [--days 365 | --expire 2027-12-31 | --permanent]
                     [--product app] [--subject 客户名] [--edition enterprise] [--trial]
-                    [--features a,b,c] [--limit nodes=10] [--meta env=prod] [--out code.txt]
+                    [--features a,b,c] [--limit users=10 --limit ips=50] [--meta env=prod] [--out code.txt]
   licgen parse      [--file code.txt | <code>] [--json]
   licgen verify     --pub <公钥或文件> [--target <id|auto>] [--product app] [--file code.txt | <code>]
   licgen selftest`)
@@ -368,7 +368,7 @@ func cmdSelftest() error {
 			Official:  true,
 			Permanent: true,
 			Features:  []string{"*"},
-			Limits:    map[string]int64{"nodes": pinelicense.Unlimited, "users": 100},
+			Limits:    map[string]int64{"ips": pinelicense.Unlimited, "users": 100},
 		})
 		if err != nil {
 			return err

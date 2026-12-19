@@ -91,7 +91,7 @@ func TestIssueAndVerify(t *testing.T) {
 		IssuedAt: now,
 		ValidFor: 30 * 24 * time.Hour,
 		Features: []string{"cluster", "ai"},
-		Limits:   map[string]int64{"nodes": 10, "users": Unlimited},
+		Limits:   map[string]int64{"users": 10, "ips": Unlimited},
 		Metadata: map[string]string{"region": "cn"},
 	})
 	if err != nil {
@@ -112,14 +112,14 @@ func TestIssueAndVerify(t *testing.T) {
 	if !got.HasFeature("ai") || got.HasFeature("unknown") {
 		t.Fatal("feature check failed")
 	}
-	if err := got.CheckLimit("nodes", 10); err != nil {
-		t.Fatalf("nodes limit 10 should pass: %v", err)
+	if err := got.CheckLimit("users", 10); err != nil {
+		t.Fatalf("users limit 10 should pass: %v", err)
 	}
-	if err := got.CheckLimit("nodes", 11); !errors.Is(err, ErrLimitExceeded) {
-		t.Fatalf("nodes limit 11 should fail, got: %v", err)
+	if err := got.CheckLimit("users", 11); !errors.Is(err, ErrLimitExceeded) {
+		t.Fatalf("users limit 11 should fail, got: %v", err)
 	}
-	if err := got.CheckLimit("users", 999999); err != nil {
-		t.Fatalf("unlimited users should pass: %v", err)
+	if err := got.CheckLimit("ips", 999999); err != nil {
+		t.Fatalf("unlimited ips should pass: %v", err)
 	}
 
 	// 设备不匹配

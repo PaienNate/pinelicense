@@ -36,7 +36,7 @@ func main() {
 		Official: true,
 		ValidFor: 15 * time.Second,
 		Features: []string{"export", "cluster"},
-		Limits:   map[string]int64{"nodes": 3},
+		Limits:   map[string]int64{"ips": 3, "users": 50},
 	})
 	if err != nil {
 		log.Fatalf("issue short license failed: %v", err)
@@ -51,7 +51,7 @@ func main() {
 		Official:  true,
 		Permanent: true,
 		Features:  []string{"*"},
-		Limits:    map[string]int64{"nodes": pinelicense.Unlimited},
+		Limits:    map[string]int64{"ips": pinelicense.Unlimited, "users": pinelicense.Unlimited},
 	})
 	if err != nil {
 		log.Fatalf("issue renew license failed: %v", err)
