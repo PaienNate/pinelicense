@@ -37,7 +37,7 @@
 ### 1. 生成密钥与签发授权码
 
 **方式 A：离线 Web 签发台（推荐）**  
-直接用浏览器双击打开 `web/keygen.html`（零联网、零后端），即可可视化完成助记词派生/导入导出密钥、签发 `code.txt` 与 SM2 验签。
+直接用浏览器双击打开 `web/keygen.html`（零联网、零后端），即可可视化完成助记词派生/导入导出密钥、签发 `code.txt` 与 SM2 验签。在线版：<https://paiennate.github.io/pinelicense/>（由 `.github/workflows/pages.yml` 自动发布 `web/keygen.html`）。
 
 **方式 B：CLI 命令行（`licgen`）**
 
