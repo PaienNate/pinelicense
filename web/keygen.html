@@ -487,7 +487,7 @@
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="keys">1. 密钥管理</button>
         <button class="nav-tab" data-tab="issue">2. 签发授权</button>
-        <button class="nav-tab" data-tab="verify">3. 解析与验签</button>
+        <button class="nav-tab" data-tab="verify">3. 解析与校验</button>
       </nav>
 
       <div class="topbar-right">
@@ -508,7 +508,7 @@
           <div class="el-card-title">配置发证密钥</div>
           <div class="el-segmented" id="keyModeSwitch">
             <button type="button" class="el-seg-item active" data-mode="mnemonic">助记词派生（推荐防丢）</button>
-            <button type="button" class="el-seg-item" data-mode="import">导入私钥 / 文件</button>
+            <button type="button" class="el-seg-item" data-mode="import">导入密钥 / 文件</button>
             <button type="button" class="el-seg-item" data-mode="random">随机生成</button>
           </div>
         </div>
@@ -521,7 +521,7 @@
                 <input type="password" id="passphraseInput" placeholder="请输入助记词（支持中文）" autocomplete="off" />
                 <button type="button" class="el-btn el-btn-sm" id="btnTogglePass">显示</button>
                 <button type="button" class="el-btn el-btn-sm" id="btnCopyPass">复制</button>
-                <button type="button" class="el-btn el-btn-primary" id="btnDerivePassphrase">生成 / 还原公私钥</button>
+                <button type="button" class="el-btn el-btn-primary" id="btnDerivePassphrase">生成 / 还原密钥</button>
               </div>
             </div>
           </div>
@@ -529,9 +529,9 @@
           <!-- 模式 2：导入私钥 / 文件 -->
           <div id="keyMode-import" class="hidden">
             <div class="form-item">
-              <div class="form-label"><span>私钥（PNPRV_...）或公钥（PNPUB_...）</span></div>
+              <div class="form-label"><span>私钥或公钥</span></div>
               <div class="input-group">
-                <input type="password" id="importKeyInput" class="mono" placeholder="粘贴 PNPUB_... 或 PNPRV_..." autocomplete="off" />
+                <input type="password" id="importKeyInput" class="mono" placeholder="粘贴私钥或公钥内容" autocomplete="off" />
                 <button type="button" class="el-btn el-btn-sm" id="btnToggleImport">显示</button>
                 <button type="button" class="el-btn" id="btnImportFile">选择 .key 文件</button>
                 <button type="button" class="el-btn el-btn-primary" id="btnApplyImport">载入密钥</button>
@@ -542,7 +542,7 @@
 
           <!-- 模式 3：随机生成 -->
           <div id="keyMode-random" class="hidden">
-            <button type="button" class="el-btn el-btn-primary" id="btnGenerateRandom">随机生成密钥对</button>
+            <button type="button" class="el-btn el-btn-primary" id="btnGenerateRandom">生成新密钥</button>
           </div>
         </div>
       </div>
@@ -557,7 +557,7 @@
           <div class="btn-group">
             <button type="button" class="el-btn el-btn-sm" id="btnExportPriv">导出 priv.key</button>
             <button type="button" class="el-btn el-btn-sm" id="btnExportPub">导出 pub.key</button>
-            <button type="button" class="el-btn el-btn-sm" id="btnCopyGoConst">复制 Go 公钥常量</button>
+            <button type="button" class="el-btn el-btn-sm" id="btnCopyGoConst">复制公钥</button>
             <button type="button" class="el-btn el-btn-danger-plain el-btn-sm" id="btnClearKeys">清空</button>
           </div>
         </div>
@@ -565,7 +565,7 @@
           <div class="grid-2">
             <div class="form-item">
               <div class="form-label">
-                <span>私钥（签发端保密保存）</span>
+                <span>私钥（请妥善保存）</span>
                 <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnTogglePriv">显示/隐藏</button>
               </div>
               <div class="input-group">
@@ -575,7 +575,7 @@
             </div>
             <div class="form-item">
               <div class="form-label">
-                <span>对应公钥（嵌入 Go 客户端）</span>
+                <span>对应公钥（用于客户端）</span>
               </div>
               <div class="input-group">
                 <input type="text" id="pubKeyDisplay" class="mono" readonly placeholder="尚未加载公钥" />
@@ -593,7 +593,7 @@
     <!-- ==================== Tab 2: 签发授权 ==================== -->
     <section class="tab-panel" id="panel-issue">
       <div id="issueNoKeyAlert" class="el-alert warning">
-        <span>当前尚未加载私钥，无法签发授权码。请先前往「密钥管理」通过助记词派生或导入私钥。</span>
+        <span>当前尚未加载密钥，无法签发授权码。请先前往「密钥管理」通过助记词派生或导入密钥。</span>
         <button type="button" class="el-btn el-btn-primary el-btn-sm" id="btnJumpKeys">去配置密钥</button>
       </div>
 
@@ -605,8 +605,8 @@
           </div>
           <div class="el-card-body">
             <div class="form-item">
-              <div class="form-label"><span>绑定设备码 / 自定义 ID（TargetID）</span></div>
-              <input type="text" id="inTargetID" class="mono" placeholder="输入客户机器码或 clusterId（留空表示不绑定机器）" />
+              <div class="form-label"><span>绑定设备码 / 实例 ID（选填）</span></div>
+              <input type="text" id="inTargetID" class="mono" placeholder="填写客户设备码或实例 ID（留空表示不限制设备）" />
             </div>
 
             <div class="grid-2">
@@ -644,7 +644,7 @@
               <div class="grid-2">
                 <div class="form-item">
                   <div class="form-label">
-                    <span>版本名称（Edition）</span>
+                    <span>版本名称</span>
                     <label class="checkbox-line">
                       <input type="checkbox" id="inOfficial" checked />
                       <span>正式商业版</span>
@@ -653,24 +653,24 @@
                   <input type="text" id="inEdition" value="enterprise" placeholder="enterprise / pro / trial" />
                 </div>
                 <div class="form-item">
-                  <div class="form-label"><span>授权编号（LicenseID）</span></div>
+                  <div class="form-label"><span>授权编号</span></div>
                   <input type="text" id="inLicenseID" class="mono" placeholder="留空自动生成" />
                 </div>
               </div>
               <div class="form-item">
-                <div class="form-label"><span>功能模块（Features，逗号分隔，* 表示全功能）</span></div>
+                <div class="form-label"><span>功能模块（逗号分隔，* 表示全功能）</span></div>
                 <input type="text" id="inFeatures" class="mono" value="*" placeholder="如：cluster,export,ai" />
               </div>
               <div class="form-item">
                 <div class="form-label">
-                  <span>配额限制（Limits，-1 表示无限制）</span>
+                  <span>配额限制（-1 表示无限制）</span>
                   <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnAddLimit">+ 添加配额</button>
                 </div>
                 <div class="kv-list" id="limitsList"></div>
               </div>
               <div class="form-item">
                 <div class="form-label">
-                  <span>扩展元数据（Metadata）</span>
+                  <span>扩展信息</span>
                   <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnAddMeta">+ 添加字段</button>
                 </div>
                 <div class="kv-list" id="metaList"></div>
@@ -678,7 +678,7 @@
             </details>
 
             <button type="button" class="el-btn el-btn-primary el-btn-lg" id="btnIssue" style="width: 100%;">
-              生成离线授权码 (ActiveCode)
+              生成授权码
             </button>
           </div>
         </div>
@@ -705,7 +705,7 @@
                 <table class="el-desc" style="margin-top: 12px;" id="issuedDescTable"></table>
                 <div class="btn-group" style="margin-top: 12px;">
                   <button type="button" class="el-btn el-btn-sm" id="btnCopyCurl">复制热激活 curl</button>
-                  <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnSendToVerify">去验签页核验 →</button>
+                  <button type="button" class="el-btn el-btn-text el-btn-sm" id="btnSendToVerify">去校验页核验 →</button>
                 </div>
               </div>
             </div>
@@ -739,13 +739,13 @@
     <section class="tab-panel" id="panel-verify">
       <div class="el-card">
         <div class="el-card-header">
-          <div class="el-card-title">输入待验证的授权码</div>
+          <div class="el-card-title">输入待校验的授权码</div>
           <button type="button" class="el-btn el-btn-sm" id="btnLoadCodeFile">导入 code.txt</button>
           <input type="file" id="fileImportCode" accept=".txt,.key,.lic" class="hidden" />
         </div>
         <div class="el-card-body">
           <div class="form-item">
-            <textarea id="verCodeInput" class="mono" placeholder="粘贴 Base58 离线授权码，或点击右上角导入 code.txt ..."></textarea>
+            <textarea id="verCodeInput" class="mono" placeholder="粘贴授权码，或点击右上角导入 code.txt ..."></textarea>
           </div>
           <div class="grid-3">
             <div class="form-item">
@@ -757,13 +757,13 @@
               <input type="text" id="verProductInput" placeholder="留空不校验产品名" />
             </div>
             <div class="form-item">
-              <div class="form-label"><span>验签公钥（默认用当前公钥）</span></div>
-              <input type="text" id="verPubInput" class="mono" placeholder="留空自动使用密钥管理中的公钥" />
+              <div class="form-label"><span>校验公钥（默认使用当前公钥）</span></div>
+              <input type="text" id="verPubInput" class="mono" placeholder="留空默认使用当前公钥" />
             </div>
           </div>
           <div class="btn-group" style="margin-top: 12px;">
-            <button type="button" class="el-btn el-btn-primary" id="btnVerify">完整验签（签名 + 绑定 + 有效期）</button>
-            <button type="button" class="el-btn" id="btnParseOnly">仅解析内容（免公钥）</button>
+            <button type="button" class="el-btn el-btn-primary" id="btnVerify">完整校验（防伪 + 绑定 + 有效期）</button>
+            <button type="button" class="el-btn" id="btnParseOnly">仅解析内容</button>
           </div>
         </div>
       </div>
@@ -1110,29 +1110,29 @@ const PineLicense = (() => {
   function sm2ParsePublicKey(bytes) {
     if (bytes.length === 33) {
       const prefix = bytes[0];
-      if (prefix !== 0x02 && prefix !== 0x03) throw new Error("SM2 公钥前缀无效");
+      if (prefix !== 0x02 && prefix !== 0x03) throw new Error("公钥格式无效");
       const x = bytesToBigIntBE(bytes.subarray(1));
-      if (x >= SM2_P) throw new Error("SM2 公钥坐标越界");
+      if (x >= SM2_P) throw new Error("公钥格式无效");
       const rhs = sm2CurveRHS(x);
       let y = modPowBig(rhs, SM2_P_PLUS_1_DIV_4, SM2_P);
-      if (sm2ModP(y * y) !== rhs) throw new Error("SM2 公钥不在曲线上");
+      if (sm2ModP(y * y) !== rhs) throw new Error("公钥格式无效");
       const wantOdd = prefix === 0x03 ? 1n : 0n;
       if ((y & 1n) !== wantOdd) y = SM2_P - y;
       return { x, y };
     }
     if (bytes.length === 65) {
-      if (bytes[0] !== 0x04) throw new Error("SM2 非压缩公钥前缀无效");
+      if (bytes[0] !== 0x04) throw new Error("公钥格式无效");
       const x = bytesToBigIntBE(bytes.subarray(1, 33));
       const y = bytesToBigIntBE(bytes.subarray(33, 65));
-      if (!sm2OnCurve(x, y)) throw new Error("SM2 公钥不在曲线上");
+      if (!sm2OnCurve(x, y)) throw new Error("公钥格式无效");
       return { x, y };
     }
-    throw new Error("SM2 公钥长度无效");
+    throw new Error("公钥格式无效");
   }
   function sm2PublicFromPrivate(privBytes) {
-    if (privBytes.length !== 32) throw new Error("SM2 私钥长度无效");
+    if (privBytes.length !== 32) throw new Error("私钥格式无效");
     const d = bytesToBigIntBE(privBytes);
-    if (d < 1n || d > SM2_N_MINUS_2) throw new Error("SM2 私钥标量范围无效");
+    if (d < 1n || d > SM2_N_MINUS_2) throw new Error("私钥格式无效");
     const pub = sm2ToAffine(sm2ScalarMul(SM2_GX, SM2_GY, d));
     return sm2CompressPublicKey(pub[0], pub[1]);
   }
@@ -1270,9 +1270,9 @@ const PineLicense = (() => {
   function parsePrivateKey(str) {
     const s = (str || "").trim();
     const raw = base58Decode(s.startsWith(PRIVATE_KEY_PREFIX) ? s.slice(PRIVATE_KEY_PREFIX.length) : s);
-    if (raw.length !== 32) throw new Error("SM2 私钥长度无效（须为 32 字节）");
+    if (raw.length !== 32) throw new Error("私钥格式无效");
     const d = bytesToBigIntBE(raw);
-    if (d < 1n || d > SM2_N_MINUS_2) throw new Error("SM2 私钥标量范围无效");
+    if (d < 1n || d > SM2_N_MINUS_2) throw new Error("私钥格式无效");
     return { alg: ALG_SM2, priv: raw };
   }
   function generateKeyPair() {
@@ -1418,21 +1418,21 @@ const PineLicense = (() => {
     const bound = (c.flags & FLAG_BOUND) !== 0;
     const verifyTarget = bound ? (targetID || "").trim() : "";
     if (bound) {
-      if (!verifyTarget) return { ok: false, reason: "TARGET_REQUIRED", message: "该授权码已绑定设备，请填写目标设备码 / TargetID", license: licenseView };
-      if (!bytesEqual(computeBindingTag(verifyTarget), c.bindingTag)) return { ok: false, reason: "TARGET_MISMATCH", message: "设备码 / TargetID 不匹配（该授权码不属于此设备）", license: licenseView };
+      if (!verifyTarget) return { ok: false, reason: "TARGET_REQUIRED", message: "该授权码已绑定设备，请填写设备码 / 实例 ID", license: licenseView };
+      if (!bytesEqual(computeBindingTag(verifyTarget), c.bindingTag)) return { ok: false, reason: "TARGET_MISMATCH", message: "设备码不匹配（该授权码不属于此设备）", license: licenseView };
     }
     const msg = buildSignMessage(verifyTarget, c.header, c.payload);
     if (!sm2Verify(pub.sm2, msg, c.signature)) {
-      return { ok: false, reason: "INVALID_SIGNATURE", message: "SM2 签名验证失败（公钥不匹配或授权码被篡改）", license: licenseView };
+      return { ok: false, reason: "INVALID_SIGNATURE", message: "授权码校验失败（密钥不匹配或授权码被篡改）", license: licenseView };
     }
     const lic = decodePayload(c.version, c.flags, c.bindingTag, c.payload);
     if (expectedProduct && lic.product && lic.product !== expectedProduct.trim()) {
       return { ok: false, reason: "PRODUCT_MISMATCH", message: `产品不匹配：期望 "${expectedProduct}"，实际 "${lic.product}"`, license: lic };
     }
     const now = typeof nowUnix === "number" ? nowUnix : Math.floor(Date.now() / 1000);
-    if (lic.not_before > 0 && now < lic.not_before) return { ok: false, reason: "NOT_YET_VALID", message: "验签通过，但授权尚未到达生效时间", license: lic };
-    if (!lic.permanent && lic.expires_at > 0 && now >= lic.expires_at) return { ok: false, reason: "EXPIRED", message: "验签通过，但该授权码已过期", license: lic };
-    return { ok: true, reason: "VALID", message: "SM2 验签通过，设备绑定匹配且在有效期内", license: lic };
+    if (lic.not_before > 0 && now < lic.not_before) return { ok: false, reason: "NOT_YET_VALID", message: "校验通过，但授权尚未到达生效时间", license: lic };
+    if (!lic.permanent && lic.expires_at > 0 && now >= lic.expires_at) return { ok: false, reason: "EXPIRED", message: "校验通过，但该授权码已过期", license: lic };
+    return { ok: true, reason: "VALID", message: "校验通过，设备绑定匹配且在有效期内", license: lic };
   }
   function selftest() {
     const sample = new Uint8Array([0, 0, 1, 2, 254, 255, 66, 153]);
@@ -1445,7 +1445,7 @@ const PineLicense = (() => {
       edition: "enterprise", official: true, permanent: true, features: ["*"], limits: { users: -1, ips: 100 },
     });
     const okRes = verifyCode(kp.publicKeyB58, "TEST-MACHINE-001", "selftest-app", code);
-    if (!okRes.ok || okRes.license.license_id !== license.license_id) throw new Error("正常验签失败");
+    if (!okRes.ok || okRes.license.license_id !== license.license_id) throw new Error("正常校验失败");
     const misRes = verifyCode(kp.publicKeyB58, "WRONG-MACHINE", "selftest-app", code);
     if (misRes.ok || misRes.reason !== "TARGET_MISMATCH") throw new Error("设备不匹配拦截失败");
     const tampered = code.slice(0, -2) + (code.endsWith("11") ? "22" : "11");
@@ -1532,15 +1532,15 @@ const PineLicense = (() => {
 
     if (currentPriv) {
       navTag.className = "el-tag success clickable";
-      navText.textContent = "SM2 密钥已就绪";
+      navText.textContent = "密钥已就绪";
       vaultBadge.className = "el-tag success";
-      vaultBadge.textContent = "SM2 + SM3 · 可签发 & 验签";
+      vaultBadge.textContent = "可签发与校验";
       issueAlert.classList.add("hidden");
     } else if (currentPub) {
       navTag.className = "el-tag warning clickable";
-      navText.textContent = "仅公钥（SM2）";
+      navText.textContent = "仅公钥";
       vaultBadge.className = "el-tag warning";
-      vaultBadge.textContent = "SM2 · 仅公钥";
+      vaultBadge.textContent = "仅公钥";
       issueAlert.classList.remove("hidden");
     } else {
       navTag.className = "el-tag clickable";
@@ -1587,12 +1587,12 @@ const PineLicense = (() => {
         currentPriv = kp.privateKeyB58;
         currentPub = kp.publicKeyB58;
         syncKeyUI();
-        notify("已还原 SM2 公私钥");
+        notify("已还原密钥");
       } catch (e) {
         notify("派生失败：" + e.message, "err");
       } finally {
         btn.disabled = false;
-        btn.textContent = "生成 / 还原公私钥";
+        btn.textContent = "生成 / 还原密钥";
       }
     }, 20);
   });
@@ -1607,13 +1607,13 @@ const PineLicense = (() => {
         currentPriv = "";
         currentPub = text;
         syncKeyUI();
-        notify("已载入 SM2 公钥（仅验签模式）");
+        notify("已载入公钥（仅校验模式）");
       } else {
         const derived = PineLicense.derivePublicKey(text);
         currentPriv = derived.privateKeyB58 || text;
         currentPub = derived.publicKeyB58;
         syncKeyUI();
-        notify("已载入 SM2 私钥并自动推导对应公钥");
+        notify("已载入私钥并自动推导对应公钥");
       }
     } catch (e) {
       notify("密钥格式无效：" + e.message, "err");
@@ -1641,7 +1641,7 @@ const PineLicense = (() => {
     currentPriv = kp.privateKeyB58;
     currentPub = kp.publicKeyB58;
     syncKeyUI();
-    notify("已随机生成 SM2 密钥对，请记得导出 priv.key 备份");
+    notify("已生成新密钥对，请记得导出 priv.key 备份");
   });
 
   // 当前密钥操作
@@ -1663,7 +1663,7 @@ const PineLicense = (() => {
   });
   $("btnCopyGoConst").addEventListener("click", () => {
     if (!currentPub) return notify("请先加载密钥", "warn");
-    copyText(`const embeddedPublicKey = "${currentPub}"`, "Go 公钥常量");
+    copyText(`const embeddedPublicKey = "${currentPub}"`, "公钥");
   });
   $("btnClearKeys").addEventListener("click", () => {
     currentPriv = ""; currentPub = "";
@@ -1709,7 +1709,6 @@ const PineLicense = (() => {
   function renderDescTable(tableId, lic) {
     const rows = [
       ["授权编号", lic.license_id],
-      ["签名算法", "SM2 + SM3（国密）"],
       ["客户 / 产品", `${lic.subject || "-"} / ${lic.product || "不限"}`],
       ["版本类型", `${lic.edition}（${lic.official ? "正式版" : "试用版"}）`],
       ["设备绑定", lic.bound ? `已绑定 (tag: ${lic.binding_tag})` : "通用不绑机"],
@@ -1725,7 +1724,7 @@ const PineLicense = (() => {
   // 签发授权
   $("btnIssue").addEventListener("click", () => {
     if (!currentPriv) {
-      notify("请先前往「密钥管理」配置私钥", "warn");
+      notify("请先前往「密钥管理」配置密钥", "warn");
       return;
     }
     const limits = {};
@@ -1759,7 +1758,7 @@ const PineLicense = (() => {
       const { code, license, rawBytes } = PineLicense.issue(currentPriv, req);
       lastIssuedCode = code;
       $("issuedCodeBox").textContent = code;
-      $("issueMetaTag").textContent = `SM2 · ${code.length} 字符 / ${rawBytes} B`;
+      $("issueMetaTag").textContent = `${code.length} 字符 / ${rawBytes} B`;
       $("issueMetaTag").classList.remove("hidden");
       $("issueResultActions").classList.remove("hidden");
       $("issueEmpty").classList.add("hidden");
@@ -1831,9 +1830,9 @@ const PineLicense = (() => {
     try {
       const lic = PineLicense.inspectCode($("verCodeInput").value);
       $("verifyReasonTag").className = "el-tag warning";
-      $("verifyReasonTag").textContent = "未验签";
+      $("verifyReasonTag").textContent = "仅解析";
       $("verifyAlert").className = "el-alert warning";
-      $("verifyAlert").textContent = "仅载荷解析完成（未校验签名，仅供查看字段内容）。";
+      $("verifyAlert").textContent = "仅解析授权内容，未做校验，仅供参考。";
       renderDescTable("verifyDescTable", lic);
       $("verifyJsonPre").textContent = JSON.stringify(lic, null, 2);
       $("verifyResultCard").classList.remove("hidden");
@@ -1845,7 +1844,7 @@ const PineLicense = (() => {
   $("btnVerify").addEventListener("click", () => {
     const code = $("verCodeInput").value.trim();
     const pub = $("verPubInput").value.trim() || currentPub;
-    if (!code) return notify("请输入待验签的授权码", "warn");
+    if (!code) return notify("请输入待校验的授权码", "warn");
     if (!pub) return notify("请先在「密钥管理」加载密钥或在下方填写公钥", "warn");
     try {
       const res = PineLicense.verifyCode(pub, $("verTargetInput").value, $("verProductInput").value, code);
@@ -1865,7 +1864,7 @@ const PineLicense = (() => {
       $("verifyReasonTag").className = "el-tag danger";
       $("verifyReasonTag").textContent = "ERROR";
       $("verifyAlert").className = "el-alert danger";
-      $("verifyAlert").textContent = "验签异常：" + e.message;
+      $("verifyAlert").textContent = "校验异常：" + e.message;
       $("verifyDescTable").innerHTML = "";
       $("verifyJsonPre").textContent = "";
       $("verifyResultCard").classList.remove("hidden");
@@ -1875,7 +1874,7 @@ const PineLicense = (() => {
   $("btnSelftest").addEventListener("click", () => {
     try {
       const r = PineLicense.selftest();
-      notify(`自检通过（SM2 + SM3）：${r.licenseId} (${r.codeLen} 字符)`);
+      notify(`自检通过：${r.licenseId} (${r.codeLen} 字符)`);
     } catch (e) {
       notify("自检失败：" + e.message, "err");
     }
